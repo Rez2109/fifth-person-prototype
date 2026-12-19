@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>میز کار هوشمند معلم | نمای موبایل</title>
+  
+  <!-- فونت استاندارد وزیرمتن -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="teacher-dashboard.css">
+</head>
+<body>
+
+  <!-- کانتینر اصلی اپلیکیشن موبایل (همیشه در ابعاد گوشی موبایل نمایش داده می‌شود) -->
+  <div class="mobile-app-container">
+
+    <!-- نوار وضعیت و سربرگ موبایل -->
+    <header class="mobile-top-header">
+      <div class="header-user-row">
+        <div class="user-meta-group">
+          <div class="user-avatar-badge">م</div>
+          <div class="user-text-info">
+            <h2>سلام استاد رضایی 👋</h2>
+            <p>دبستان هوشمند محله دانش</p>
+          </div>
+        </div>
+
+        <div class="header-action-group">
+          <!-- زنگوله اعلان‌ها -->
+          <button type="button" id="notifBellBtn" class="btn-icon-header" title="اطلاعیه‌ها">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span id="notifCountBadge" class="notif-pill-badge">۲</span>
+          </button>
+
+          <!-- دکمه خروج -->
+          <a href="index.html" class="btn-logout-header" title="خروج">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- محتوای اصلی قابل اسکرول (صفحه اصلی: تابلوی اطلاعیه‌ها) -->
+    <main class="mobile-main-content">
+
+      <!-- ===============================================================
+           بخش اصلی: تابلوی اطلاعیه‌ها (Announcements Feed)
+           =============================================================== -->
+      <section id="announcementsFeed" class="feed-section">
+        
+        <!-- بنر تابلوی اعلانات -->
+        <div class="announcements-banner">
+          <div class="banner-title-box">
+            <h1>📢 اطلاعیه‌ها</h1>
+            <p>آخرین آپدیت‌ها و پیام‌های اداری و آموزشی</p>
+          </div>
+          <span id="pendingCounterChip" class="pending-badge">۲ مورد در انتظار</span>
+        </div>
+
+        <!-- فیلترهای سریع وضعیت -->
+        <div class="filter-chips-row">
+          <button type="button" class="filter-chip active" data-filter="all">همه</button>
+          <button type="button" class="filter-chip" data-filter="pending">در انتظار اقدام</button>
+          <button type="button" class="filter-chip" data-filter="done">انجام‌شده‌ها</button>
+        </div>
+
+        <!-- فهرست کارت‌های اطلاعیه -->
+        <div class="cards-stack">
+
+          <!-- اطلاعیه ۱: فوری -->
+          <article class="announcement-card" data-card-id="1">
+            <div class="card-meta-top">
+              <span class="priority-tag tag-urgent">🚨 اقدام فوری</span>
+              <span class="card-time">امروز ۱۰:۳۰</span>
+            </div>
+            <h3 class="card-title">ثبت و نهایی‌سازی نمرات آزمون مستمر مهرماه</h3>
+            <p class="card-desc">
+              لطفاً تا پایان وقت اداری امروز، نمرات آزمون تشخیصی و کلاسی کلیه دانش‌آموزان در سامانه ثبت و تایید نهایی گردد.
+            </p>
+            <div class="card-sender">فرستنده: معاونت آموزشی آموزشگاه</div>
+            <div class="card-action-bar">
+              <span class="status-indicator-text">در انتظار اقدام شما</span>
+              <button type="button" class="btn-action-done">
+                <span>انجام شد ✓</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- اطلاعیه ۲: جلسه -->
+          <article class="announcement-card" data-card-id="2">
+            <div class="card-meta-top">
+              <span class="priority-tag tag-meeting">📅 جلسه کادر آموزشی</span>
+              <span class="card-time">دیروز ۱۶:۴۵</span>
+            </div>
+            <h3 class="card-title">جلسه هم‌اندیشی شورای آموزگاران (آنلاین)</h3>
+            <p class="card-desc">
+              جلسه شورای معلمان جهت بررسی وضعیت تحصیلی ماه اول، روز دوشنبه ساعت ۱۸:۳۰ در بستر وبینار برگزار خواهد شد.
+            </p>
+            <div class="card-sender">فرستنده: مدیریت مدرسه</div>
+            <div class="card-action-bar">
+              <span class="status-indicator-text">در انتظار بررسی</span>
+              <button type="button" class="btn-action-done">
+                <span>انجام شد ✓</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- اطلاعیه ۳: آموزشی (نمونه انجام‌شده) -->
+          <article class="announcement-card is-completed" data-card-id="3">
+            <div class="card-meta-top">
+              <span class="priority-tag tag-academic">📚 تکالیف هفتگی</span>
+              <span class="card-time">۲ روز قبل</span>
+            </div>
+            <h3 class="card-title">بارگذاری پیک آدینه و نمونه سوالات هفتگی</h3>
+            <p class="card-desc">
+              فایل‌های تمرینی درس ریاضی و فارسی مربوط به هفته دوم مهر برای دسترسی اولیا و دانش‌آموزان بارگذاری شد.
+            </p>
+            <div class="card-sender">فرستنده: سرگروه آموزشی پایه</div>
+            <div class="card-action-bar">
+              <span class="status-indicator-text">تایید و تکمیل شد</span>
+              <button type="button" class="btn-action-done is-done">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>✓ انجام شده</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- اطلاعیه ۴: بخشنامه -->
+          <article class="announcement-card" data-card-id="4">
+            <div class="card-meta-top">
+              <span class="priority-tag tag-general">📋 بخشنامه اداری</span>
+              <span class="card-time">۴ روز قبل</span>
+            </div>
+            <h3 class="card-title">تمدید مهلت ثبت اطلاعات بیمه سلامت فرهنگیان</h3>
+            <p class="card-desc">
+              همکارانی که تاکنون مدارک تکمیلی بیمه درمان را ارسال ننموده‌اند، حداکثر تا پایان این هفته فرصت دارند اقدام فرمایند.
+            </p>
+            <div class="card-sender">فرستنده: امور اداری و مالی</div>
+            <div class="card-action-bar">
+              <span class="status-indicator-text">در انتظار اقدام شما</span>
+              <button type="button" class="btn-action-done">
+                <span>انجام شد ✓</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           بخش‌های پیش‌نمایش سایر تب‌ها هنگام لمس ۵ منوی پایین
+           =============================================================== -->
+      
+      <!-- ۱. تب دوره‌ها (دوره کاربردی خواندن + روز اول نهایی‌شده) -->
+      <section id="tabView-courses" class="tab-content-panel">
+
+        <!-- نمای الف: صفحه اصلی دوره «خواندن» -->
+        <div id="readingCourseHub" class="course-hub-view">
+          <div class="course-hero-card">
+            <div class="course-badge-row">
+              <span class="course-tag-pill">دوره تخصصی معلمان</span>
+              <span class="course-time-pill">روزی ۱۵ تا ۲۰ دقیقه</span>
+            </div>
+            <h1>دوره کاربردی آموزش خواندن</h1>
+            <p class="course-intro-text">
+              در هر کلاس درس، دانش‌آموزانی حضور دارند که با وجود هوش و توانمندی مناسب، در یادگیری خواندن دچار مکث یا خطای مکرر می‌شوند. پژوهش‌های عصب‌شناختی نشان می‌دهد بخش مهمی از این چالش‌ها ناشی از تفاوت در سرعت شکل‌گیری مدارهای خواندن، توجه و پردازش واج‌شناختی است؛ نه بی‌دقتی دانش‌آموز.
+            </p>
+            <div class="course-plan-box">
+              <h3>برنامه ما و اهداف دوره</h3>
+              <ul>
+                <li><strong>تشخیص دقیق در کلاس:</strong> شناخت ریشه خطا (واج‌شناختی، دیداری یا حافظه فعال) به جای تذکر تکراری.</li>
+                <li><strong>اصلاح تمرین‌ها:</strong> جایگزینی رونویسی مکانیکی با تمرین‌های هم‌سو با نگاشت املایی.</li>
+                <li><strong>اجرای آسان در کلاس ۳۰ نفره:</strong> راهکارهای کوتاه روزانه بدون نیاز به زمان یا ابزار ویژه.</li>
+              </ul>
+            </div>
+            <button type="button" id="btnStartDay1" class="btn-primary-course">
+              <span>شروع روز اول: مبانی عصب‌شناختی خواندن</span>
+              <span aria-hidden="true">←</span>
+            </button>
+          </div>
+
+          <!-- کارت استمرار روزانه و تقدیر ۲۰ روزه -->
+          <div class="streak-card">
+            <div class="streak-header">
+              <div>
+                <h3>پیوستگی روزانه و تقدیر</h3>
+                <p id="streakSubtitle">حداقل ۸۰٪ از برنامه هر روز برای ثبت روز فعال</p>
+              </div>
+              <span id="streakBadgePill" class="streak-pill">۰ از ۲۰ روز</span>
+            </div>
+            <div id="streakCalendarGrid" class="streak-grid-20" aria-label="تقویم پیوستگی ۲۰ روزه"></div>
+            <div id="recognitionBanner" class="recognition-banner">
+              با تکمیل پیوسته ۲۰ روز، گواهی و نشان تقدیر «معلم پیشرو» برای شما ثبت می‌شود.
+            </div>
+          </div>
+
+          <!-- فیلترهای درصد انجام و استمرار -->
+          <div class="course-filters-panel">
+            <div class="filter-group">
+              <span class="filter-label">فیلتر درصد انجام:</span>
+              <div class="filter-chips-row" id="completionFilterRow">
+                <button type="button" class="filter-chip active" data-completion-filter="all">همه</button>
+                <button type="button" class="filter-chip" data-completion-filter="completed">تکمیل‌شده (۱۰۰٪)</button>
+                <button type="button" class="filter-chip" data-completion-filter="in_progress">نیمه‌تمام</button>
+                <button type="button" class="filter-chip" data-completion-filter="not_started">شروع‌نشده</button>
+              </div>
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">فیلتر استمرار روزانه:</span>
+              <div class="filter-chips-row" id="consistencyFilterRow">
+                <button type="button" class="filter-chip active" data-consistency-filter="all">همه</button>
+                <button type="button" class="filter-chip" data-consistency-filter="on_time">انجام به‌موقع</button>
+                <button type="button" class="filter-chip" data-consistency-filter="needs_attention">نیازمند پیگیری</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- لیست روزهای ماژول ۱ -->
+          <div class="module-section-header">
+            <h3>ماژول ۱: مغز، توجه و امنیت روانی</h3>
+            <span class="module-meta">۳ روز</span>
+          </div>
+
+          <div id="courseDaysList" class="course-days-stack">
+            <article class="day-card" data-day="1" data-completion="0" data-consistency="needs_attention">
+              <div class="day-card-top">
+                <span class="day-number-badge">روز ۱</span>
+                <span id="day1StatusPill" class="day-status-pill status-pending">۰٪ تکمیل</span>
+              </div>
+              <h4>مبانی عصب‌شناختی خواندن و نقش روش تدریس</h4>
+              <p>پرسش آغازین + ویدیوی تعاملی (۳ توقف سوال) + متن پژوهشی + چک‌لیست فردا (~۱۷ دقیقه)</p>
+              <div class="progress-track">
+                <div id="day1ProgressFill" class="progress-fill" style="width: 0%;"></div>
+              </div>
+              <div class="day-card-footer">
+                <span id="day1ConsistencyText" class="consistency-label">در انتظار انجام</span>
+                <button type="button" class="btn-open-day" data-open-day="1">ورود به روز ۱</button>
+              </div>
+            </article>
+
+            <article class="day-card is-locked" data-day="2" data-completion="0" data-consistency="needs_attention">
+              <div class="day-card-top">
+                <span class="day-number-badge">روز ۲</span>
+                <span class="day-status-pill status-locked">به‌زودی</span>
+              </div>
+              <h4>معماری ذهن، توجه و حافظه فعال در کلاس درس</h4>
+              <p>تحلیل ۴ جزء توجه و میز کار حافظه فعال (~۲۰ دقیقه)</p>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 0%;"></div>
+              </div>
+            </article>
+
+            <article class="day-card is-locked" data-day="3" data-completion="0" data-consistency="needs_attention">
+              <div class="day-card-top">
+                <span class="day-number-badge">روز ۳</span>
+                <span class="day-status-pill status-locked">به‌زودی</span>
+              </div>
+              <h4>امنیت روانی در کلاس و آزمون پایان ماژول ۱</h4>
+              <p>کاهش اضطراب روخوانی و جمع‌بندی ماژول ۱ (~۱۸ دقیقه)</p>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 0%;"></div>
+              </div>
+            </article>
+          </div>
+          <div id="emptyDaysMessage" class="empty-days-notice" style="display: none;">
+            موردی با این ترکیب فیلتر پیدا نشد.
+          </div>
+        </div>
+
+        <!-- نمای ب: صفحه درس روز اول -->
+        <div id="day1LessonView" class="lesson-detail-view" style="display: none;">
+          <div class="lesson-top-bar">
+            <button type="button" id="btnBackToCourseHub" class="btn-back-course">← بازگشت به برنامه دوره</button>
+            <span id="lessonProgressChip" class="lesson-progress-chip">۰٪ تکمیل</span>
+          </div>
+
+          <div class="lesson-header-card">
+            <span class="course-tag-pill">ماژول ۱ • روز ۱ (~۱۷ دقیقه)</span>
+            <h2>مبانی عصب‌شناختی خواندن و نقش روش تدریس</h2>
+            <div class="progress-track">
+              <div id="lessonHeaderProgressFill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- بخش ۱: پرسش آغازین (۱۵٪) -->
+          <section class="lesson-block-card" id="blockWarmup">
+            <div class="block-header-row">
+              <span class="block-step-badge">۱. پرسش آغازین (۲ دقیقه)</span>
+              <span class="block-weight-badge">۱۵٪</span>
+            </div>
+            <p class="block-question-text">
+              فرض کنید دانش‌آموزی در کلاس اول یا دوم به‌راحتی صحبت می‌کند و جملات درستی می‌سازد، اما هنگام خواندن یک متن ساده دچار مکث طولانی یا خطای مکرر می‌شود. محتمل‌ترین دلیل این تفاوت چیست؟
+            </p>
+            <div class="options-stack" id="warmupOptions">
+              <button type="button" class="option-btn" data-warmup="a">تمرین خواندن در خانه به اندازه کافی انجام نشده است.</button>
+              <button type="button" class="option-btn" data-warmup="b">دقت و تمرکز دانش‌آموز در زمان خواندن پایین است.</button>
+              <button type="button" class="option-btn" data-warmup="c">پردازش زبان گفتاری و پردازش متن نوشتاری در مغز از مسیرهای متفاوتی انجام می‌شوند.</button>
+            </div>
+            <div id="warmupFeedback" class="inline-feedback" style="display: none;"></div>
+          </section>
+
+          <!-- بخش ۲: ویدیو + سوالات وسط ویدیو (۴۵٪) -->
+          <section class="lesson-block-card" id="blockVideo">
+            <div class="block-header-row">
+              <span class="block-step-badge">۲. ویدیوی آموزشی و پرسش‌های میانی (۷ دقیقه)</span>
+              <span class="block-weight-badge">۴۵٪</span>
+            </div>
+            <p class="block-intro-note">
+              در این ویدیو با فرآیند بازآرایی مدارهای بینایی و شنوایی مغز هنگام یادگیری خواندن آشنا می‌شوید. ویدیو در ۳ زمان (<strong>۰۲:۱۵</strong>، <strong>۰۳:۰۲</strong> و <strong>۰۳:۵۹</strong>) به‌صورت خودکار متوقف می‌شود تا پرسش میانی را پاسخ دهید.
+            </p>
+
+            <div class="interactive-video-wrapper">
+              <video id="day1VideoPlayer" controls playsinline preload="metadata" poster="">
+                <source src="assets/day1-brain-reading.mp4" type="video/mp4">
+                مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+              </video>
+
+              <!-- مودال سوال وسط ویدیو -->
+              <div id="inVideoQuizOverlay" class="video-quiz-overlay" style="display: none;">
+                <div class="video-quiz-modal">
+                  <div class="quiz-modal-top">
+                    <span id="quizCheckpointBadge" class="quiz-time-badge">توقف ۱ • ۰۲:۱۵</span>
+                    <span class="quiz-label">پرسش حین تماشا</span>
+                  </div>
+                  <h4 id="quizModalQuestion" class="quiz-modal-question"></h4>
+                  <div id="quizModalOptions" class="options-stack"></div>
+                  <div id="quizModalFeedback" class="inline-feedback" style="display: none;"></div>
+                  <button type="button" id="btnResumeVideo" class="btn-resume-video" style="display: none;">ادامه پخش ویدیو ▶</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- نقاط توقف سریع برای تست و مرور -->
+            <div class="quiz-checkpoints-bar">
+              <span class="checkpoints-title">ایستگاه‌های پرسش وسط ویدیو:</span>
+              <div class="checkpoint-pills">
+                <button type="button" class="checkpoint-pill" data-checkpoint="0">۰۲:۱۵ (سوال ۱)</button>
+                <button type="button" class="checkpoint-pill" data-checkpoint="1">۰۳:۰۲ (سوال ۲)</button>
+                <button type="button" class="checkpoint-pill" data-checkpoint="2">۰۳:۵۹ (سوال ۳)</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- بخش ۳: متن علمی-کاربردی (۲۵٪) -->
+          <section class="lesson-block-card" id="blockReading">
+            <div class="block-header-row">
+              <span class="block-step-badge">۳. یافته‌های پژوهشی برای کلاس درس (۵ دقیقه)</span>
+              <span class="block-weight-badge">۲۵٪</span>
+            </div>
+            <h3>روش تدریس شما مسیر مغز را تعیین می‌کند</h3>
+            <div class="scientific-article-body">
+              <p>
+                <strong>۱. تحلیل حرف-صدا در برابر حفظ تصویری کلمه (یونچوا و همکاران، ۲۰۱۵):</strong>
+                مطالعات تصویربرداری مغز (fMRI) نشان می‌دهد وقتی آموزش بر تطبیق دقیق حرف به واج متمرکز باشد، ناحیه شکل دیداری واژه (VWFA) در نیمکره چپ به‌طور کارآمد به شبکه زبان گفتاری متصل می‌شود و دانش‌آموز می‌تواند کلمات ناآشنا را هم بخواند. در مقابل، حفظ شکل کلی کلمات به کلمات جدید تعمیم پیدا نمی‌کند.
+              </p>
+              <p>
+                <strong>۲. نگاشت املایی به جای رونویسی مکانیکی (لینه‌آ اِهری، ۲۰۱۴):</strong>
+                تثبیت کلمات در حافظه بلندمدت از طریق «نگاشت املایی» رخ می‌دهد؛ یعنی اتصال هم‌زمان توالی صداها (واج‌ها)، توالی حروف (نویسه‌ها) و معنای کلمه. به همین دلیل، دو صفحه رونویسی بی‌صدا کمکی به خواندن نمی‌کند؛ اما تمرین کوتاه «صداکشی هم‌زمان + نوشتن + ساخت جمله کوتاه» این پیوند را می‌سازد.
+              </p>
+              <p>
+                <strong>۳. پیوند رمزگشایی به معنا (کستلز، رستل و نیشن، ۲۰۱۸):</strong>
+                آموزش نظام‌مند حرف به واج زیربنای ضروری خواندن است، اما باید بلافاصله به واژگان و درک مطلب وصل شود.
+              </p>
+              <details class="references-details">
+                <summary>منابع علمی این جلسه</summary>
+                <ul>
+                  <li>Castles, A., Rastle, K., &amp; Nation, K. (2018). <em>Ending the Reading Wars.</em> Psychological Science in the Public Interest.</li>
+                  <li>Dehaene, S. (2009). <em>Reading in the Brain.</em> Viking.</li>
+                  <li>Yoncheva, Y. N., Wise, J., &amp; McCandliss, B. (2015). <em>Brain and Language</em>, 145–146, 23–33.</li>
+                  <li>Ehri, L. C. (2014). <em>Scientific Studies of Reading</em>, 18(1), 5–21.</li>
+                </ul>
+              </details>
+            </div>
+            <button type="button" id="btnMarkReadingDone" class="btn-secondary-done">مطالعه متن را کامل کردم ✓</button>
+          </section>
+
+          <!-- بخش ۴: چک‌لیست اقدام فردا در کلاس (۱۵٪) -->
+          <section class="lesson-block-card" id="blockChecklist">
+            <div class="block-header-row">
+              <span class="block-step-badge">۴. چک‌لیست اقدام فردا در کلاس (۳ دقیقه)</span>
+              <span class="block-weight-badge">۱۵٪</span>
+            </div>
+            <p class="block-intro-note">حداقل یک مورد را که فردا در کلاس اجرا می‌کنید انتخاب و ثبت کنید:</p>
+            <div class="checklist-stack">
+              <label class="checklist-item">
+                <input type="checkbox" class="day1-action-check" value="phoneme-link">
+                <span>به جای حدس زدن از روی حرف اول یا تصویر، از دانش‌آموز می‌خواهم صداهای کلمه را به ترتیب به حروفش وصل کند.</span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="day1-action-check" value="orthographic-mapping">
+                <span>به جای رونویسی زیاد و بی‌صدا، از تمرین کوتاه «صداکشی هم‌زمان + نوشتن + ساخت جمله» استفاده می‌کنم.</span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="day1-action-check" value="three-second-pause">
+                <span>هنگام مکث دانش‌آموز روی یک کلمه، ۳ ثانیه صبر می‌کنم و فقط حرف یا بخش اول را نشان می‌دهم.</span>
+              </label>
+            </div>
+            <button type="button" id="btnCompleteDay1" class="btn-primary-course">ثبت و تکمیل روز اول</button>
+          </section>
+        </div>
+
+      </section>
+
+      <!-- ۲. تب لیست دانش‌آموزان -->
+      <section id="tabView-students" class="tab-content-panel">
+        <div class="tab-preview-box">
+          <div class="preview-icon">👥</div>
+          <h2>لیست دانش‌آموزان</h2>
+          <p>حضور و غیاب کلاسی و پرونده تحصیلی دانش‌آموزان</p>
+          <button type="button" class="btn-back-to-feed">بازگشت به اطلاعیه‌ها</button>
+        </div>
+      </section>
+
+      <!-- ۳. تب چت‌بات -->
+      <section id="tabView-chatbot" class="tab-content-panel">
+        <div class="tab-preview-box">
+          <div class="preview-icon">🤖</div>
+          <h2>چت‌بات هوشمند</h2>
+          <p>دستیار هوش مصنوعی معلم برای تولید سوالات و محتوا</p>
+          <button type="button" class="btn-back-to-feed">بازگشت به اطلاعیه‌ها</button>
+        </div>
+      </section>
+
+      <!-- ۴. تب وبینارها -->
+      <section id="tabView-webinars" class="tab-content-panel">
+        <div class="tab-preview-box">
+          <div class="preview-icon">🎥</div>
+          <h2>وبینارها و جلسات</h2>
+          <p>تقویم جلسات آنلاین کادر مدرسه و کارگاه‌ها</p>
+          <button type="button" class="btn-back-to-feed">بازگشت به اطلاعیه‌ها</button>
+        </div>
+      </section>
+
+      <!-- ۵. تب پروفایل معلم -->
+      <section id="tabView-profile" class="tab-content-panel">
+        <div class="tab-preview-box">
+          <div class="preview-icon">👤</div>
+          <h2>پروفایل معلم</h2>
+          <p>مشخصات پرسنلی، سوابق تدریس و تنظیمات حساب کاربری</p>
+          <button type="button" class="btn-back-to-feed">بازگشت به اطلاعیه‌ها</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===============================================================
+         منوی ۵ تایی دقیقاً در پایین صفحه (Fixed Bottom Navigation Bar)
+         ۱. دوره‌ها | ۲. لیست دانش‌آموزان | ۳. چت‌بات | ۴. وبینارها | ۵. پروفایل معلم
+         =============================================================== -->
+    <nav class="bottom-nav-bar">
+      
+      <!-- ۱. دوره‌ها -->
+      <button type="button" class="nav-item-btn" data-target="courses" title="دوره‌ها">
+        <span class="nav-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </span>
+        <span class="nav-text-label">دوره‌ها</span>
+      </button>
+
+      <!-- ۲. لیست دانش‌آموزان -->
+      <button type="button" class="nav-item-btn" data-target="students" title="لیست دانش‌آموزان">
+        <span class="nav-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </span>
+        <span class="nav-text-label">دانش‌آموزان</span>
+      </button>
+
+      <!-- ۳. چت‌بات -->
+      <button type="button" class="nav-item-btn" data-target="chatbot" title="چت‌بات">
+        <span class="nav-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </span>
+        <span class="nav-text-label">چت‌بات</span>
+      </button>
+
+      <!-- ۴. وبینارها -->
+      <button type="button" class="nav-item-btn" data-target="webinars" title="وبینارها">
+        <span class="nav-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="23 7 16 12 23 17 23 7"></polygon>
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+          </svg>
+        </span>
+        <span class="nav-text-label">وبینارها</span>
+      </button>
+
+      <!-- ۵. پروفایل معلم -->
+      <button type="button" class="nav-item-btn" data-target="profile" title="پروفایل معلم">
+        <span class="nav-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </span>
+        <span class="nav-text-label">پروفایل معلم</span>
+      </button>
+
+    </nav>
+
+  </div>
+
+  <!-- پیام نوتیفیکیشن تست -->
+  <div id="toastNotice" class="toast-notice"></div>
+
+  <script src="teacher-dashboard.js"></script>
+  <script src="courses-reading.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+/**
+ * داشبورد هوشمند معلم | منطق تعاملی (علامت‌گذاری اطلاعیه‌ها و منوی ۵ گانه)
+ * Teacher Dashboard Interactive Logic
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  // ------------------------------------------------------------------------
+  // ۱. مدیریت وضعیت دکمه‌های «انجام شد» برای اطلاعیه‌ها
+  // ------------------------------------------------------------------------
+  const doneButtons = document.querySelectorAll('.btn-action-done');
+  const pendingCounterChip = document.getElementById('pendingCounterChip');
+  const notifBadge = document.getElementById('notifCountBadge');
+
+  function updateCounters() {
+    const totalCards = document.querySelectorAll('.announcement-card').length;
+    const completedCards = document.querySelectorAll('.announcement-card.is-completed').length;
+    const pendingCount = totalCards - completedCards;
+
+    if (pendingCounterChip) {
+      pendingCounterChip.textContent = `${toFarsiDigits(pendingCount)} اطلاعیه در انتظار بررسی`;
+    }
+
+    if (notifBadge) {
+      if (pendingCount > 0) {
+        notifBadge.style.display = 'flex';
+        notifBadge.textContent = toFarsiDigits(pendingCount);
+      } else {
+        notifBadge.style.display = 'none';
+      }
+    }
+  }
+
+  function toFarsiDigits(num) {
+    const farsiMap = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+    return num.toString().replace(/\d/g, d => farsiMap[d]);
+  }
+
+  doneButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const card = btn.closest('.announcement-card');
+      if (!card) return;
+
+      const isAlreadyDone = btn.classList.contains('is-done');
+
+      if (!isAlreadyDone) {
+        // علامت‌گذاری به عنوان انجام شده
+        btn.classList.add('is-done');
+        btn.innerHTML = `
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>✓ انجام شد</span>
+        `;
+        card.classList.add('is-completed');
+        showToast('اطلاعیه با موفقیت به عنوان «انجام‌شده» ثبت گردید.');
+      } else {
+        // بازگرداندن به حالت در انتظار
+        btn.classList.remove('is-done');
+        btn.innerHTML = `<span>انجام شد ✓</span>`;
+        card.classList.remove('is-completed');
+        showToast('اطلاعیه مجدداً به لیست کارهای در انتظار بازگشت.');
+      }
+
+      updateCounters();
+    });
+  });
+
+  // مقداردهی اولیه شمارنده‌ها
+  updateCounters();
+
+  // ------------------------------------------------------------------------
+  // ۲. فیلتر کردن اطلاعیه‌ها (همه / در انتظار / انجام‌شده‌ها)
+  // ------------------------------------------------------------------------
+  const filterChips = document.querySelectorAll('.filter-chip');
+  filterChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      filterChips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+
+      const filterType = chip.getAttribute('data-filter');
+      const allCards = document.querySelectorAll('.announcement-card');
+
+      allCards.forEach(card => {
+        const isDone = card.classList.contains('is-completed');
+        if (filterType === 'all') {
+          card.style.display = 'flex';
+        } else if (filterType === 'pending') {
+          card.style.display = isDone ? 'none' : 'flex';
+        } else if (filterType === 'done') {
+          card.style.display = isDone ? 'flex' : 'none';
+        }
+      });
+    });
+  });
+
+  // ------------------------------------------------------------------------
+  // ۳. مدیریت منوی ۵ گانه ناوبری (دوره‌ها، دانش‌آموزان، چت‌بات، وبینارها، پروفایل)
+  // ------------------------------------------------------------------------
+  const navButtons = document.querySelectorAll('.nav-item-btn');
+  const feedContainer = document.getElementById('announcementsFeed');
+  const tabPanels = document.querySelectorAll('.tab-content-panel');
+  const homeShortcuts = document.querySelectorAll('.btn-home-shortcut');
+
+  function showSection(targetKey) {
+    // اگر هدف بازگشت به اطلاعیه‌ها باشد
+    if (targetKey === 'announcements') {
+      if (feedContainer) feedContainer.style.display = 'block';
+      tabPanels.forEach(panel => panel.classList.remove('active'));
+      navButtons.forEach(btn => btn.classList.remove('active'));
+      
+      homeShortcuts.forEach(btn => btn.classList.add('active'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    homeShortcuts.forEach(btn => btn.classList.remove('active'));
+
+    // پنهان کردن فید اطلاعیه‌ها
+    if (feedContainer) feedContainer.style.display = 'none';
+
+    // نمایش پنل مد نظر
+    tabPanels.forEach(panel => {
+      if (panel.id === `tabView-${targetKey}`) {
+        panel.classList.add('active');
+      } else {
+        panel.classList.remove('active');
+      }
+    });
+
+    // به‌روزرسانی وضعیت اکتیو در منوی پایین و سایدبار
+    navButtons.forEach(btn => {
+      if (btn.getAttribute('data-target') === targetKey) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  navButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = btn.getAttribute('data-target');
+      showSection(target);
+    });
+  });
+
+  // دکمه‌های بازگشت به اطلاعیه‌ها
+  homeShortcuts.forEach(btn => {
+    btn.addEventListener('click', () => {
+      showSection('announcements');
+    });
+  });
+
+  const backButtons = document.querySelectorAll('.btn-back-to-feed');
+  backButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      showSection('announcements');
+    });
+  });
+
+  // ------------------------------------------------------------------------
+  // ۴. شبیه‌سازی دریافت پیام/آپدیت جدید
+  // ------------------------------------------------------------------------
+  const notifBellBtn = document.getElementById('notifBellBtn');
+  if (notifBellBtn) {
+    notifBellBtn.addEventListener('click', () => {
+      showSection('announcements');
+      showToast('تابلوی اعلانات به‌روز است. ۲ مورد نیازمند اقدام شماست.');
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // ۵. توابع نوتیفیکیشن پیام (Toast)
+  // ------------------------------------------------------------------------
+  const toast = document.getElementById('toastNotice');
+  let toastTimer = null;
+
+  function showToast(message) {
+    if (!toast) return;
+    if (toastTimer) clearTimeout(toastTimer);
+
+    toast.textContent = message;
+    toast.classList.add('show');
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3200);
+  }
+});

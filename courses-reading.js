@@ -1,0 +1,422 @@
+/**
+ * منطق تعاملی بخش «خواندن» در تب دوره‌ها (روز اول + پلیر با توقف سوال + فیلتر درصد و استمرار ۲۰ روزه)
+ */
+document.addEventListener('DOMContentLoaded', () => {
+  const STORAGE_KEY = 'reading_course_day1_v1';
+
+  const defaultState = {
+    warmupChoice: null,
+    videoQuizzesAnswered: [false, false, false],
+    readingDone: false,
+    checklistValues: [],
+    day1CompletedDate: null,
+    activeStreakDays: 0
+  };
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? { ...defaultState, ...JSON.parse(saved) } : { ...defaultState };
+    } catch {
+      return { ...defaultState };
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore storage quota issues in restricted browsers
+    }
+  }
+
+  function toFarsi(val) {
+    const map = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    return val.toString().replace(/\d/g, d => map[d]);
+  }
+
+  function showCourseToast(msg) {
+    const toast = document.getElementById('toastNotice');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+
+  // محاسبه درصد پیشرفت روز اول (۱۵٪ آغازین + ۴۵٪ ویدیو و ۳ سوال + ۲۵٪ متن علمی + ۱۵٪ چک‌لیست)
+  function calculateDay1Percent() {
+    let pct = 0;
+    if (state.warmupChoice) pct += 15;
+    const answeredCount = state.videoQuizzesAnswered.filter(Boolean).length;
+    pct += Math.round((answeredCount / 3) * 45);
+    if (state.readingDone) pct += 25;
+    if (state.checklistValues.length > 0) pct += 15;
+    return Math.min(100, pct);
+  }
+
+  // ------------------------------------------------------------------------
+  // ۱. ناوبری بین صفحه اصلی دوره و صفحه روز اول
+  // ------------------------------------------------------------------------
+  const courseHub = document.getElementById('readingCourseHub');
+  const day1View = document.getElementById('day1LessonView');
+  const btnStartDay1 = document.getElementById('btnStartDay1');
+  const btnBackToHub = document.getElementById('btnBackToCourseHub');
+  const openDayButtons = document.querySelectorAll('[data-open-day="1"]');
+
+  function openDay1() {
+    if (courseHub) courseHub.style.display = 'none';
+    if (day1View) day1View.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openHub() {
+    if (day1View) day1View.style.display = 'none';
+    if (courseHub) courseHub.style.display = 'block';
+    if (videoEl && !videoEl.paused) videoEl.pause();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  if (btnStartDay1) btnStartDay1.addEventListener('click', openDay1);
+  openDayButtons.forEach(btn => btn.addEventListener('click', openDay1));
+  if (btnBackToHub) btnBackToHub.addEventListener('click', openHub);
+
+  // ------------------------------------------------------------------------
+  // ۲. تقویم استمرار ۲۰ روزه و فیلترهای دوره
+  // ------------------------------------------------------------------------
+  const streakGrid = document.getElementById('streakCalendarGrid');
+  const streakBadgePill = document.getElementById('streakBadgePill');
+  const recognitionBanner = document.getElementById('recognitionBanner');
+
+  function renderStreakCalendar() {
+    if (!streakGrid) return;
+    const pct = calculateDay1Percent();
+    const isDay1Active = pct >= 80;
+    const activeDays = isDay1Active ? Math.max(1, state.activeStreakDays) : 0;
+
+    if (streakBadgePill) {
+      streakBadgePill.textContent = `${toFarsi(activeDays)} از ۲۰ روز`;
+    }
+
+    streakGrid.innerHTML = '';
+    for (let i = 1; i <= 20; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'streak-day-cell';
+      if (i <= activeDays) cell.classList.add('is-active');
+      if (i === 20) cell.classList.add('is-milestone');
+      cell.textContent = toFarsi(i);
+      cell.title = `روز ${toFarsi(i)}`;
+      streakGrid.appendChild(cell);
+    }
+
+    if (recognitionBanner) {
+      if (activeDays >= 20) {
+        recognitionBanner.textContent = 'تبریک! شما ۲۰ روز متوالی را با موفقیت تکمیل کردید و نشان «معلم پیشرو» برای شما ثبت شد.';
+        recognitionBanner.classList.add('is-achieved');
+      } else if (isDay1Active) {
+        recognitionBanner.textContent = 'روز اول با موفقیت در کارنامه پیوستگی شما ثبت شد. ۱۹ روز تا نشان تقدیر «معلم پیشرو».';
+        recognitionBanner.classList.remove('is-achieved');
+      } else {
+        recognitionBanner.textContent = 'با تکمیل پیوسته ۲۰ روز، گواهی و نشان تقدیر «معلم پیشرو» برای شما ثبت می‌شود.';
+        recognitionBanner.classList.remove('is-achieved');
+      }
+    }
+  }
+
+  let activeCompletionFilter = 'all';
+  let activeConsistencyFilter = 'all';
+
+  function applyCourseFilters() {
+    const cards = document.querySelectorAll('#courseDaysList .day-card');
+    const emptyMsg = document.getElementById('emptyDaysMessage');
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const pct = Number(card.getAttribute('data-completion') || '0');
+      const consistency = card.getAttribute('data-consistency') || 'needs_attention';
+
+      let matchCompletion = true;
+      if (activeCompletionFilter === 'completed') matchCompletion = pct === 100;
+      else if (activeCompletionFilter === 'in_progress') matchCompletion = pct > 0 && pct < 100;
+      else if (activeCompletionFilter === 'not_started') matchCompletion = pct === 0;
+
+      let matchConsistency = true;
+      if (activeConsistencyFilter !== 'all') matchConsistency = consistency === activeConsistencyFilter;
+
+      const show = matchCompletion && matchConsistency;
+      card.style.display = show ? 'flex' : 'none';
+      if (show) visibleCount++;
+    });
+
+    if (emptyMsg) {
+      emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+  }
+
+  document.querySelectorAll('#completionFilterRow .filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#completionFilterRow .filter-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeCompletionFilter = chip.getAttribute('data-completion-filter');
+      applyCourseFilters();
+    });
+  });
+
+  document.querySelectorAll('#consistencyFilterRow .filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#consistencyFilterRow .filter-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeConsistencyFilter = chip.getAttribute('data-consistency-filter');
+      applyCourseFilters();
+    });
+  });
+
+  // ------------------------------------------------------------------------
+  // ۳. پرسش آغازین روز اول
+  // ------------------------------------------------------------------------
+  const warmupFeedback = document.getElementById('warmupFeedback');
+  const warmupButtons = document.querySelectorAll('#warmupOptions .option-btn');
+
+  function renderWarmup() {
+    warmupButtons.forEach(btn => {
+      const val = btn.getAttribute('data-warmup');
+      btn.classList.toggle('selected', val === state.warmupChoice);
+    });
+    if (state.warmupChoice && warmupFeedback) {
+      warmupFeedback.style.display = 'block';
+      warmupFeedback.textContent = state.warmupChoice === 'c'
+        ? 'دقیقاً؛ زبان گفتاری و خواندن از مسیرهای عصبی متفاوتی پردازش می‌شوند. ویدیوی زیر را ببینید.'
+        : 'پاسخ شما ثبت شد. در ویدیو و متن پژوهشی امروز می‌بینیم چرا پردازش گفتار و خواندن در مغز از مسیرهای متفاوتی انجام می‌شوند.';
+    }
+  }
+
+  warmupButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.warmupChoice = btn.getAttribute('data-warmup');
+      saveState();
+      renderWarmup();
+      refreshAllUI();
+    });
+  });
+
+  // ------------------------------------------------------------------------
+  // ۴. پلیر ویدیو با توقف خودکار وسط ویدیو برای پرسش‌ها
+  // ------------------------------------------------------------------------
+  const videoEl = document.getElementById('day1VideoPlayer');
+  const quizOverlay = document.getElementById('inVideoQuizOverlay');
+  const quizBadge = document.getElementById('quizCheckpointBadge');
+  const quizQuestionEl = document.getElementById('quizModalQuestion');
+  const quizOptionsEl = document.getElementById('quizModalOptions');
+  const quizFeedbackEl = document.getElementById('quizModalFeedback');
+  const btnResumeVideo = document.getElementById('btnResumeVideo');
+  const checkpointPills = document.querySelectorAll('.checkpoint-pill');
+
+  const IN_VIDEO_QUIZZES = [
+    {
+      timeSec: 135,
+      timeLabel: '۰۲:۱۵',
+      question: 'بر اساس شواهد تکاملی و عصب‌شناختی، چرا یادگیری خواندن برخلاف زبان گفتاری بدون آموزش مستقیم رخ نمی‌دهد؟',
+      options: [
+        'ظرفیت حافظه بلندمدت در سن ۷ سالگی هنوز شکل نگرفته است.',
+        'انسان از نظر زیستی برای گفتار تکامل یافته، اما خط اختراع جدیدی است و مدار عصبی آماده‌ای برای خواندن وجود ندارد.',
+        'مهارت خواندن صرفاً به هماهنگی عضلات چشم وابسته است.'
+      ],
+      correctIndex: 1,
+      feedback: 'درست است. به همین دلیل خواندن نیازمند آموزش صریح و ساختاریافته است و صرف قرار گرفتن در معرض کتاب کافی نیست.'
+    },
+    {
+      timeSec: 182,
+      timeLabel: '۰۳:۰۲',
+      question: 'در فرآیند «بازیافت عصبی»، مغز برای تشکیل ناحیه شکل دیداری واژه (VWFA) چه تغییری ایجاد می‌کند؟',
+      options: [
+        'سلول‌های عصبی جدیدی را از صفر در ناحیه بینایی می‌سازد.',
+        'بخش‌هایی از قشر بینایی را برای شناسایی حروف و اتصال آن‌ها به مناطق زبان بازتنظیم می‌کند.',
+        'فعالیت مناطق شنوایی را کاهش می‌دهد تا تمرکز بر تصویر کلمه بیشتر شود.'
+      ],
+      correctIndex: 1,
+      feedback: 'دقیقاً. ناحیه VWFA در نیمکره چپ، حروف را رمزگشایی کرده و به شبکه‌های واج‌شناختی و معنایی متصل می‌کند.'
+    },
+    {
+      timeSec: 239,
+      timeLabel: '۰۳:۵۹',
+      question: 'انعطاف‌پذیری عصبی در یادگیری خواندن به چه معناست؟',
+      options: [
+        'تمرین ساختاریافته باعث ایجاد سیناپس‌های جدید، میلین‌سازی و افزایش سرعت انتقال پیام میان مناطق بینایی، شنوایی و حافظه می‌شود.',
+        'ساختار مغز تا سن مدرسه ثابت است و فقط واژگان در آن ذخیره می‌شوند.',
+        'هرچه حجم رونویسی بی‌صدا بیشتر باشد، مسیر خواندن سریع‌تر شکل می‌گیرد.'
+      ],
+      correctIndex: 0,
+      feedback: 'صحیح است. این تغییرات نشان می‌دهد کیفیت و نوع تمرین کلاسی مستقیماً بر شکل‌گیری شبکه خواندن اثر می‌گذارد.'
+    }
+  ];
+
+  let activeQuizIndex = null;
+  let lastTriggeredTime = -1;
+
+  function openQuizAt(index) {
+    const q = IN_VIDEO_QUIZZES[index];
+    if (!q || !quizOverlay) return;
+    activeQuizIndex = index;
+
+    if (videoEl && !videoEl.paused) {
+      videoEl.pause();
+    }
+
+    quizBadge.textContent = `توقف ${toFarsi(index + 1)} • ${q.timeLabel}`;
+    quizQuestionEl.textContent = q.question;
+    quizFeedbackEl.style.display = 'none';
+    btnResumeVideo.style.display = state.videoQuizzesAnswered[index] ? 'inline-flex' : 'none';
+
+    quizOptionsEl.innerHTML = '';
+    q.options.forEach((optText, optIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-btn';
+      btn.textContent = optText;
+      btn.addEventListener('click', () => {
+        quizOptionsEl.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected', 'is-correct', 'is-wrong'));
+        btn.classList.add('selected');
+        if (optIdx === q.correctIndex) {
+          btn.classList.add('is-correct');
+          quizFeedbackEl.textContent = q.feedback;
+        } else {
+          btn.classList.add('is-wrong');
+          quizFeedbackEl.textContent = `پاسخ دقیق‌تر گزینه ${toFarsi(q.correctIndex + 1)} است: ${q.feedback}`;
+        }
+        quizFeedbackEl.style.display = 'block';
+        btnResumeVideo.style.display = 'inline-flex';
+        state.videoQuizzesAnswered[index] = true;
+        saveState();
+        refreshAllUI();
+      });
+      quizOptionsEl.appendChild(btn);
+    });
+
+    quizOverlay.style.display = 'flex';
+  }
+
+  if (videoEl) {
+    videoEl.addEventListener('timeupdate', () => {
+      const current = Math.floor(videoEl.currentTime);
+      if (current === lastTriggeredTime) return;
+
+      IN_VIDEO_QUIZZES.forEach((q, idx) => {
+        if (current === q.timeSec && !state.videoQuizzesAnswered[idx] && activeQuizIndex !== idx) {
+          lastTriggeredTime = current;
+          openQuizAt(idx);
+        }
+      });
+    });
+  }
+
+  if (btnResumeVideo) {
+    btnResumeVideo.addEventListener('click', () => {
+      if (quizOverlay) quizOverlay.style.display = 'none';
+      activeQuizIndex = null;
+      if (videoEl) {
+        videoEl.play().catch(() => {});
+      }
+    });
+  }
+
+  checkpointPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      const idx = Number(pill.getAttribute('data-checkpoint'));
+      const q = IN_VIDEO_QUIZZES[idx];
+      if (videoEl && q) {
+        videoEl.currentTime = q.timeSec;
+      }
+      openQuizAt(idx);
+    });
+  });
+
+  // ------------------------------------------------------------------------
+  // ۵. مطالعه متن پژوهشی و چک‌لیست اقدام فردا
+  // ------------------------------------------------------------------------
+  const btnMarkReading = document.getElementById('btnMarkReadingDone');
+  if (btnMarkReading) {
+    btnMarkReading.addEventListener('click', () => {
+      state.readingDone = !state.readingDone;
+      saveState();
+      refreshAllUI();
+      if (state.readingDone) showCourseToast('مطالعه متن پژوهشی با موفقیت ثبت شد.');
+    });
+  }
+
+  const checklistInputs = document.querySelectorAll('.day1-action-check');
+  checklistInputs.forEach(input => {
+    input.checked = state.checklistValues.includes(input.value);
+    input.addEventListener('change', () => {
+      state.checklistValues = Array.from(checklistInputs).filter(i => i.checked).map(i => i.value);
+      saveState();
+      refreshAllUI();
+    });
+  });
+
+  const btnCompleteDay1 = document.getElementById('btnCompleteDay1');
+  if (btnCompleteDay1) {
+    btnCompleteDay1.addEventListener('click', () => {
+      if (state.checklistValues.length === 0) {
+        showCourseToast('لطفاً حداقل یک اقدام از چک‌لیست فردا را انتخاب کنید.');
+        return;
+      }
+      const pct = calculateDay1Percent();
+      if (pct >= 80) {
+        state.day1CompletedDate = new Date().toISOString().slice(0, 10);
+        state.activeStreakDays = Math.max(1, state.activeStreakDays);
+        saveState();
+      }
+      refreshAllUI();
+      showCourseToast(pct === 100
+        ? 'روز اول با ۱۰۰٪ پیشرفت تکمیل و در استمرار روزانه ثبت شد!'
+        : `پیشرفت شما (${toFarsi(pct)}٪) ذخیره شد. برای ۱۰۰٪، بخش‌های باقی‌مانده را تکمیل کنید.`);
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // ۶. همگام‌سازی کامل رابط کاربری
+  // ------------------------------------------------------------------------
+  function refreshAllUI() {
+    const pct = calculateDay1Percent();
+    const day1Card = document.querySelector('.day-card[data-day="1"]');
+    const day1StatusPill = document.getElementById('day1StatusPill');
+    const day1ProgressFill = document.getElementById('day1ProgressFill');
+    const day1ConsistencyText = document.getElementById('day1ConsistencyText');
+    const lessonProgressChip = document.getElementById('lessonProgressChip');
+    const lessonHeaderProgressFill = document.getElementById('lessonHeaderProgressFill');
+
+    if (day1Card) {
+      day1Card.setAttribute('data-completion', String(pct));
+      day1Card.setAttribute('data-consistency', pct >= 80 ? 'on_time' : 'needs_attention');
+    }
+
+    if (day1StatusPill) {
+      day1StatusPill.textContent = `${toFarsi(pct)}٪ تکمیل`;
+      day1StatusPill.className = `day-status-pill ${pct === 100 ? 'status-done' : 'status-pending'}`;
+    }
+
+    if (day1ProgressFill) day1ProgressFill.style.width = `${pct}%`;
+    if (lessonHeaderProgressFill) lessonHeaderProgressFill.style.width = `${pct}%`;
+    if (lessonProgressChip) lessonProgressChip.textContent = `${toFarsi(pct)}٪ تکمیل`;
+
+    if (day1ConsistencyText) {
+      day1ConsistencyText.textContent = pct >= 80 ? 'انجام‌شده در برنامه روزانه ✓' : 'در انتظار تکمیل';
+    }
+
+    checkpointPills.forEach((pill, idx) => {
+      pill.classList.toggle('is-answered', Boolean(state.videoQuizzesAnswered[idx]));
+    });
+
+    if (btnMarkReading) {
+      btnMarkReading.classList.toggle('is-done', state.readingDone);
+      btnMarkReading.textContent = state.readingDone ? '✓ مطالعه ثبت شد' : 'مطالعه متن را کامل کردم ✓';
+    }
+
+    renderWarmup();
+    renderStreakCalendar();
+    applyCourseFilters();
+  }
+
+  refreshAllUI();
+});
