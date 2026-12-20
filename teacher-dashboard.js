@@ -105,7 +105,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (targetKey === 'announcements') {
       if (feedContainer) feedContainer.style.display = 'block';
       tabPanels.forEach(panel => panel.classList.remove('active'));
-      navButtons.forEach(btn => btn.classList.remove('active'));
+      navButtons.forEach(btn => {
+        if (btn.getAttribute('data-target') === 'announcements') {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
       
       homeShortcuts.forEach(btn => btn.classList.add('active'));
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -186,5 +192,73 @@ document.addEventListener('DOMContentLoaded', () => {
     toastTimer = setTimeout(() => {
       toast.classList.remove('show');
     }, 3200);
+  }
+
+  // ------------------------------------------------------------------------
+  // ۶. چت‌بات شناور پایین سمت چپ (باز شدن + تمام‌صفحه هنگام نوشتن)
+  // ------------------------------------------------------------------------
+  const chatbotFab = document.getElementById('floatingChatbotFab');
+  const chatbotOverlay = document.getElementById('chatbotOverlay');
+  const chatbotCloseBtn = document.getElementById('chatbotCloseBtn');
+  const chatbotToggleFullBtn = document.getElementById('chatbotToggleFullBtn');
+  const chatbotForm = document.getElementById('chatbotForm');
+  const chatbotInput = document.getElementById('chatbotInput');
+  const chatbotMessages = document.getElementById('chatbotMessages');
+
+  if (chatbotFab && chatbotOverlay) {
+    chatbotFab.addEventListener('click', () => {
+      chatbotOverlay.classList.add('is-open');
+      chatbotOverlay.setAttribute('aria-hidden', 'false');
+      chatbotFab.classList.add('is-hidden');
+      if (chatbotInput) chatbotInput.focus();
+    });
+
+    if (chatbotCloseBtn) {
+      chatbotCloseBtn.addEventListener('click', () => {
+        chatbotOverlay.classList.remove('is-open', 'is-fullscreen');
+        chatbotOverlay.setAttribute('aria-hidden', 'true');
+        chatbotFab.classList.remove('is-hidden');
+      });
+    }
+
+    if (chatbotToggleFullBtn) {
+      chatbotToggleFullBtn.addEventListener('click', () => {
+        chatbotOverlay.classList.toggle('is-fullscreen');
+      });
+    }
+
+    if (chatbotInput) {
+      chatbotInput.addEventListener('input', () => {
+        if (chatbotInput.value.trim().length > 0) {
+          chatbotOverlay.classList.add('is-fullscreen');
+        }
+      });
+    }
+
+    if (chatbotForm && chatbotInput && chatbotMessages) {
+      chatbotForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = chatbotInput.value.trim();
+        if (!text) return;
+
+        chatbotOverlay.classList.add('is-fullscreen');
+
+        const userMsg = document.createElement('div');
+        userMsg.className = 'chat-msg user';
+        userMsg.textContent = text;
+        chatbotMessages.appendChild(userMsg);
+
+        chatbotInput.value = '';
+        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+
+        setTimeout(() => {
+          const botMsg = document.createElement('div');
+          botMsg.className = 'chat-msg bot';
+          botMsg.textContent = 'پیام شما دریافت شد. در نسخه کامل، دستیار معلم پنجمین نفر به صورت هوشمند به این سوال پاسخ می‌دهد.';
+          chatbotMessages.appendChild(botMsg);
+          chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }, 450);
+      });
+    }
   }
 });
