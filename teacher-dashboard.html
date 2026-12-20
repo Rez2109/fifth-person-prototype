@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="teacher-dashboard.css?v=6">
+  <link rel="stylesheet" href="teacher-dashboard.css?v=7">
 </head>
 <body>
 
@@ -454,11 +454,63 @@
 
       <!-- ۵. تب پروفایل معلم -->
       <section id="tabView-profile" class="tab-content-panel">
-        <div class="tab-preview-box">
-          <div class="preview-icon">👤</div>
-          <h2>پروفایل معلم</h2>
-          <p>مشخصات پرسنلی، سوابق تدریس و تنظیمات حساب کاربری</p>
-          <button type="button" class="btn-back-to-feed">بازگشت به اطلاعیه‌ها</button>
+        <!-- کارت اطلاعات اصلی معلم -->
+        <div class="profile-hero-card">
+          <div class="profile-avatar-circle">م</div>
+          <div class="profile-hero-meta">
+            <h2>استاد رضایی</h2>
+            <p>آموزگار پایه چهارم • دبستان هوشمند محله دانش</p>
+          </div>
+          <button type="button" class="profile-edit-btn">ویرایش پروفایل</button>
+        </div>
+
+        <!-- خلاصه فعالیت -->
+        <div class="profile-stats-grid">
+          <div class="profile-stat-card stat-sage">
+            <strong>۲۴</strong>
+            <span>دانش‌آموز</span>
+          </div>
+          <div class="profile-stat-card stat-lilac">
+            <strong>۴</strong>
+            <span>دوره تکمیل‌شده</span>
+          </div>
+          <div class="profile-stat-card stat-lemon">
+            <strong>۶</strong>
+            <span>وبینار</span>
+          </div>
+        </div>
+
+        <!-- گواهینامه‌ها و مدال‌های آموزشی -->
+        <div class="profile-section-card">
+          <h3 class="profile-section-title">گواهینامه‌ها و مدال‌ها</h3>
+          <div class="profile-badges-list">
+            <span class="profile-badge-chip badge-sage">🏅 مدرس فعال</span>
+            <span class="profile-badge-chip badge-lilac">🎓 همکار پنجمین نفر</span>
+            <span class="profile-badge-chip badge-lemon">⭐ حضور منظم</span>
+          </div>
+        </div>
+
+        <!-- تنظیمات و حساب کاربری -->
+        <div class="profile-section-card">
+          <h3 class="profile-section-title">تنظیمات و حساب کاربری</h3>
+          <div class="profile-menu-list">
+            <div class="profile-menu-item">
+              <span>دریافت اعلان‌ها</span>
+              <input type="checkbox" class="profile-toggle" checked aria-label="دریافت اعلان‌ها">
+            </div>
+            <button type="button" class="profile-menu-item profile-menu-btn">
+              <span>تغییر رمز عبور</span>
+              <span class="profile-menu-arrow">‹</span>
+            </button>
+            <button type="button" class="profile-menu-item profile-menu-btn">
+              <span>راهنما و پشتیبانی</span>
+              <span class="profile-menu-arrow">‹</span>
+            </button>
+            <a href="index.html" class="profile-menu-item profile-logout-link">
+              <span>خروج از حساب کاربری</span>
+              <span class="profile-menu-arrow">‹</span>
+            </a>
+          </div>
         </div>
       </section>
 
