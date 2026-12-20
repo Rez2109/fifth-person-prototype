@@ -126,7 +126,7 @@ body {
 }
 
 .header-brand-logo {
-  height: 36px;
+  height: 46px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -494,15 +494,14 @@ body {
   max-width: 440px;                    /* هم‌تراز با فریم گوشی در دسکتاپ */
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(14px);
-  border-top: 1px solid var(--color-border);
+  background: var(--color-navy);
+  border-top: 3px solid var(--color-primary);
   display: grid;
   grid-template-columns: repeat(5, 1fr); /* دقیقاً ۵ ستون برابر مطابق با نقشه شما */
   align-items: center;
   padding: 0.4rem 0.2rem;
-  box-shadow: var(--shadow-nav);
-  height: 70px;
+  box-shadow: 0 -8px 24px rgba(45, 46, 114, 0.24);
+  height: 72px;
   z-index: 50;
 }
 
@@ -511,10 +510,10 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.2rem;
+  gap: 0.22rem;
   background: none;
   border: none;
-  color: var(--color-text-muted);
+  color: rgba(255, 245, 239, 0.78);
   cursor: pointer;
   padding: 0.3rem 0.1rem;
   border-radius: var(--radius-inner);
@@ -523,16 +522,17 @@ body {
 }
 
 .nav-item-btn:hover {
-  color: var(--color-teacher-accent);
+  color: #FFFFFF;
 }
 
 .nav-item-btn.active {
-  color: var(--color-teacher-accent);
+  color: #FFFFFF;
   font-weight: 800;
 }
 
 .nav-item-btn.active .nav-icon-box {
-  background: var(--color-teacher-light);
+  background: rgba(220, 96, 117, 0.28);
+  color: #FFFFFF;
   transform: translateY(-2px);
 }
 
@@ -1299,24 +1299,26 @@ body {
 
 /* تأکید روی دکمه خانه در وسط نوار پایین */
 .nav-item-btn.nav-item-home .nav-icon-box {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  background: var(--color-navy);
-  color: #FFFFFF;
+  background: var(--color-cream);
+  color: var(--color-navy);
   margin-top: -18px;
-  box-shadow: 0 6px 14px rgba(45, 46, 114, 0.32);
-  border: 3px solid var(--color-surface);
+  box-shadow: 0 6px 16px rgba(38, 38, 40, 0.28);
+  border: 3px solid var(--color-navy);
   transition: var(--transition-smooth);
 }
 
 .nav-item-btn.nav-item-home.active .nav-icon-box {
   background: var(--color-primary);
-  box-shadow: 0 8px 18px rgba(220, 96, 117, 0.38);
+  color: #FFFFFF;
+  border-color: var(--color-cream);
+  box-shadow: 0 8px 18px rgba(220, 96, 117, 0.45);
 }
 
 .nav-item-btn.nav-item-home.active .nav-text-label {
-  color: var(--color-primary);
+  color: var(--color-lemon);
   font-weight: 700;
 }
 
