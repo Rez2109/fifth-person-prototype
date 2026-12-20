@@ -235,29 +235,39 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    function sendChatMessage(text) {
+      if (!text || !chatbotMessages) return;
+
+      const userMsg = document.createElement('div');
+      userMsg.className = 'chat-msg user';
+      userMsg.textContent = text;
+      chatbotMessages.appendChild(userMsg);
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+
+      setTimeout(() => {
+        const botMsg = document.createElement('div');
+        botMsg.className = 'chat-msg bot';
+        botMsg.textContent = 'پیام شما دریافت شد. در نسخه کامل، دستیار معلم پنجمین نفر به صورت هوشمند به این سوال پاسخ می‌دهد.';
+        chatbotMessages.appendChild(botMsg);
+        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+      }, 450);
+    }
+
+    document.querySelectorAll('.quick-reply-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const msg = btn.getAttribute('data-msg') || btn.textContent.trim();
+        sendChatMessage(msg);
+      });
+    });
+
     if (chatbotForm && chatbotInput && chatbotMessages) {
       chatbotForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const text = chatbotInput.value.trim();
         if (!text) return;
 
-        chatbotOverlay.classList.add('is-fullscreen');
-
-        const userMsg = document.createElement('div');
-        userMsg.className = 'chat-msg user';
-        userMsg.textContent = text;
-        chatbotMessages.appendChild(userMsg);
-
         chatbotInput.value = '';
-        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
-
-        setTimeout(() => {
-          const botMsg = document.createElement('div');
-          botMsg.className = 'chat-msg bot';
-          botMsg.textContent = 'پیام شما دریافت شد. در نسخه کامل، دستیار معلم پنجمین نفر به صورت هوشمند به این سوال پاسخ می‌دهد.';
-          chatbotMessages.appendChild(botMsg);
-          chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
-        }, 450);
+        sendChatMessage(text);
       });
     }
   }
