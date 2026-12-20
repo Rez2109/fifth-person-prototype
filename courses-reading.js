@@ -1,14 +1,15 @@
 /**
- * منطق تعاملی بخش «خواندن» در تب دوره‌ها (روز اول + پلیر با توقف سوال + فیلتر درصد و استمرار ۲۰ روزه)
+ * منطق تعاملی بخش «خواندن» در تب دوره‌ها: روز اول + پلیر با توقف سوال + فیلتر درصد و استمرار ۲۰ روزه
  */
 document.addEventListener('DOMContentLoaded', () => {
-  const STORAGE_KEY = 'reading_course_day1_v1';
+  const STORAGE_KEY = 'reading_course_day1_v2';
 
   const defaultState = {
     warmupChoice: null,
     videoQuizzesAnswered: [false, false, false],
     readingDone: false,
     checklistValues: [],
+    teacherNote: '',
     day1CompletedDate: null,
     activeStreakDays: 0
   };
@@ -45,14 +46,14 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => toast.classList.remove('show'), 3200);
   }
 
-  // محاسبه درصد پیشرفت روز اول (۱۵٪ آغازین + ۴۵٪ ویدیو و ۳ سوال + ۲۵٪ متن علمی + ۱۵٪ چک‌لیست)
+  // محاسبه درصد پیشرفت روز اول: ۱۵٪ آغازین + ۴۵٪ ویدیو و ۳ سوال + ۲۵٪ راهکارها + ۱۵٪ نظر و برنامه معلم
   function calculateDay1Percent() {
     let pct = 0;
     if (state.warmupChoice) pct += 15;
     const answeredCount = state.videoQuizzesAnswered.filter(Boolean).length;
     pct += Math.round((answeredCount / 3) * 45);
     if (state.readingDone) pct += 25;
-    if (state.checklistValues.length > 0) pct += 15;
+    if (state.checklistValues.length > 0 || state.teacherNote.trim().length > 0) pct += 15;
     return Math.min(100, pct);
   }
 
@@ -186,8 +187,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (state.warmupChoice && warmupFeedback) {
       warmupFeedback.style.display = 'block';
       warmupFeedback.textContent = state.warmupChoice === 'c'
-        ? 'دقیقاً؛ زبان گفتاری و خواندن از مسیرهای عصبی متفاوتی پردازش می‌شوند. ویدیوی زیر را ببینید.'
-        : 'پاسخ شما ثبت شد. در ویدیو و متن پژوهشی امروز می‌بینیم چرا پردازش گفتار و خواندن در مغز از مسیرهای متفاوتی انجام می‌شوند.';
+        ? 'دقیقاً؛ گفتار و خواندن از دو مسیر متفاوت در ذهن شکل می‌گیرند و خواندن به آموزش گام‌به‌گام نیاز دارد. ویدیوی زیر را ببینید.'
+        : 'پاسخ شما ثبت شد. در ویدیوی زیر می‌بینیم چرا گفتار و خواندن از دو مسیر متفاوت در ذهن شکل می‌گیرند.';
     }
   }
 
@@ -201,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ------------------------------------------------------------------------
-  // ۴. پلیر ویدیو با توقف خودکار وسط ویدیو برای پرسش‌ها
+  // ۴. پلیر ویدیو با توقف خودکار وسط ویدیو و سوالات ساده و غیرتخصصی
   // ------------------------------------------------------------------------
   const videoEl = document.getElementById('day1VideoPlayer');
   const quizOverlay = document.getElementById('inVideoQuizOverlay');
@@ -216,38 +217,38 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       timeSec: 135,
       timeLabel: '۰۲:۱۵',
-      question: 'بر اساس شواهد تکاملی و عصب‌شناختی، چرا یادگیری خواندن برخلاف زبان گفتاری بدون آموزش مستقیم رخ نمی‌دهد؟',
+      question: 'کودک یک‌ساله بدون کلاس حرف زدن را یاد می‌گیرد، اما دانش‌آموز هفت‌ساله برای خواندن به آموزش نیاز دارد. این تفاوت از کجا می‌آید؟',
       options: [
-        'ظرفیت حافظه بلندمدت در سن ۷ سالگی هنوز شکل نگرفته است.',
-        'انسان از نظر زیستی برای گفتار تکامل یافته، اما خط اختراع جدیدی است و مدار عصبی آماده‌ای برای خواندن وجود ندارد.',
-        'مهارت خواندن صرفاً به هماهنگی عضلات چشم وابسته است.'
+        'انسان به‌طور طبیعی برای حرف زدن آماده است، اما خواندن مهارتی است که ذهن باید از نو آن را بسازد.',
+        'حافظه کودک در هفت‌سالگی هنوز برای نگه داشتن کلمات آماده نیست.',
+        'حرف زدن فقط با گوش انجام می‌شود و ربطی به ذهن ندارد.'
       ],
-      correctIndex: 1,
-      feedback: 'درست است. به همین دلیل خواندن نیازمند آموزش صریح و ساختاریافته است و صرف قرار گرفتن در معرض کتاب کافی نیست.'
+      correctIndex: 0,
+      feedback: 'دقیقاً همین‌طور است. به همین دلیل است که صرفاً کتاب خواندنِ اطرافیان برای همه بچه‌ها کافی نیست و برخی دانش‌آموزان به آموزش روشن‌تر و صبر بیشتری نیاز دارند.'
     },
     {
       timeSec: 182,
       timeLabel: '۰۳:۰۲',
-      question: 'در فرآیند «بازیافت عصبی»، مغز برای تشکیل ناحیه شکل دیداری واژه (VWFA) چه تغییری ایجاد می‌کند؟',
+      question: 'ذهن دانش‌آموز برای اینکه بتواند شکل حروف را بشناسد و آن‌ها را به صدا وصل کند، چه کار هوشمندانه‌ای انجام می‌دهد؟',
       options: [
-        'سلول‌های عصبی جدیدی را از صفر در ناحیه بینایی می‌سازد.',
-        'بخش‌هایی از قشر بینایی را برای شناسایی حروف و اتصال آن‌ها به مناطق زبان بازتنظیم می‌کند.',
-        'فعالیت مناطق شنوایی را کاهش می‌دهد تا تمرکز بر تصویر کلمه بیشتر شود.'
+        'بخش‌هایی را که قبلاً برای دیدن اشیا و تصویرها بوده، برای شناختن حروف و وصل کردن آن‌ها به صداها آماده می‌کند.',
+        'از بخش‌هایی استفاده می‌کند که از بدو تولد فقط برای الفبا ساخته شده‌اند.',
+        'کلمات را مثل یک عکس کامل حفظ می‌کند و نیازی به شناخت تک‌تک حروف ندارد.'
       ],
-      correctIndex: 1,
-      feedback: 'دقیقاً. ناحیه VWFA در نیمکره چپ، حروف را رمزگشایی کرده و به شبکه‌های واج‌شناختی و معنایی متصل می‌کند.'
+      correctIndex: 0,
+      feedback: 'کاملاً درست است. وقتی به دانش‌آموز کمک می‌کنیم شکل هر حرف را به صدای آن وصل کند، دقیقاً همین مسیر را در ذهنش می‌سازیم.'
     },
     {
       timeSec: 239,
       timeLabel: '۰۳:۵۹',
-      question: 'انعطاف‌پذیری عصبی در یادگیری خواندن به چه معناست؟',
+      question: 'وقتی دانش‌آموزی با وجود تلاش، کلمات را آهسته و با مکث می‌خواند، کدام روش بیشترین کمک را به او می‌کند؟',
       options: [
-        'تمرین ساختاریافته باعث ایجاد سیناپس‌های جدید، میلین‌سازی و افزایش سرعت انتقال پیام میان مناطق بینایی، شنوایی و حافظه می‌شود.',
-        'ساختار مغز تا سن مدرسه ثابت است و فقط واژگان در آن ذخیره می‌شوند.',
-        'هرچه حجم رونویسی بی‌صدا بیشتر باشد، مسیر خواندن سریع‌تر شکل می‌گیرد.'
+        'نوشتن تکراری و بی‌صدای کلمات در چند صفحه دفتر',
+        'تمرین منظم و کوتاه که در آن شکل حروف، صدای آن‌ها و معنی کلمه هم‌زمان با هم تمرین شوند.',
+        'فشار برای سریع‌تر خواندن تا سرعتش به بقیه کلاس برسد.'
       ],
-      correctIndex: 0,
-      feedback: 'صحیح است. این تغییرات نشان می‌دهد کیفیت و نوع تمرین کلاسی مستقیماً بر شکل‌گیری شبکه خواندن اثر می‌گذارد.'
+      correctIndex: 1,
+      feedback: 'آفرین. تمرین کوتاه، آرام و هم‌زمان با صدا و معنا، خیلی مؤثرتر از تکرار زیاد و خسته‌کننده است.'
     }
   ];
 
@@ -332,7 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ------------------------------------------------------------------------
-  // ۵. مطالعه متن پژوهشی و چک‌لیست اقدام فردا
+  // ۵. بخش راهکارها و نظر معلم
   // ------------------------------------------------------------------------
   const btnMarkReading = document.getElementById('btnMarkReadingDone');
   if (btnMarkReading) {
@@ -340,7 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
       state.readingDone = !state.readingDone;
       saveState();
       refreshAllUI();
-      if (state.readingDone) showCourseToast('مطالعه متن پژوهشی با موفقیت ثبت شد.');
+      if (state.readingDone) showCourseToast('مطالعه راهکارها با موفقیت ثبت شد.');
     });
   }
 
@@ -348,17 +349,36 @@ document.addEventListener('DOMContentLoaded', () => {
   checklistInputs.forEach(input => {
     input.checked = state.checklistValues.includes(input.value);
     input.addEventListener('change', () => {
+      if (input.value === 'none' && input.checked) {
+        checklistInputs.forEach(other => {
+          if (other.value !== 'none') other.checked = false;
+        });
+      } else if (input.value !== 'none' && input.checked) {
+        checklistInputs.forEach(other => {
+          if (other.value === 'none') other.checked = false;
+        });
+      }
       state.checklistValues = Array.from(checklistInputs).filter(i => i.checked).map(i => i.value);
       saveState();
       refreshAllUI();
     });
   });
 
+  const teacherNoteInput = document.getElementById('teacherDay1Note');
+  if (teacherNoteInput) {
+    teacherNoteInput.value = state.teacherNote || '';
+    teacherNoteInput.addEventListener('input', () => {
+      state.teacherNote = teacherNoteInput.value;
+      saveState();
+      refreshAllUI();
+    });
+  }
+
   const btnCompleteDay1 = document.getElementById('btnCompleteDay1');
   if (btnCompleteDay1) {
     btnCompleteDay1.addEventListener('click', () => {
-      if (state.checklistValues.length === 0) {
-        showCourseToast('لطفاً حداقل یک اقدام از چک‌لیست فردا را انتخاب کنید.');
+      if (state.checklistValues.length === 0 && state.teacherNote.trim().length === 0) {
+        showCourseToast('لطفاً یک گزینه را انتخاب کنید یا برنامه خودتان را بنویسید.');
         return;
       }
       const pct = calculateDay1Percent();
@@ -370,7 +390,7 @@ document.addEventListener('DOMContentLoaded', () => {
       refreshAllUI();
       showCourseToast(pct === 100
         ? 'روز اول با ۱۰۰٪ پیشرفت تکمیل و در استمرار روزانه ثبت شد!'
-        : `پیشرفت شما (${toFarsi(pct)}٪) ذخیره شد. برای ۱۰۰٪، بخش‌های باقی‌مانده را تکمیل کنید.`);
+        : `پیشرفت شما ${toFarsi(pct)}٪ ذخیره شد. برای ۱۰۰٪، بخش‌های باقی‌مانده را تکمیل کنید.`);
     });
   }
 
@@ -410,7 +430,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (btnMarkReading) {
       btnMarkReading.classList.toggle('is-done', state.readingDone);
-      btnMarkReading.textContent = state.readingDone ? '✓ مطالعه ثبت شد' : 'مطالعه متن را کامل کردم ✓';
+      btnMarkReading.textContent = state.readingDone ? '✓ راهکارها ثبت شد' : 'راهکارها و مثال‌ها را دیدم ✓';
     }
 
     renderWarmup();

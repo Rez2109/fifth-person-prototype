@@ -1548,3 +1548,90 @@ body {
 .chatbot-send-btn:hover {
   background: #c74c62;
 }
+
+
+/* کارت‌های تصویری راهکارها و باکس یادداشت معلم */
+.lesson-objectives-friendly {
+  font-size: 0.83rem;
+  color: var(--color-text-body);
+  line-height: 1.75;
+  margin-bottom: 0.75rem;
+}
+
+.strategies-visual-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.strategy-visual-card {
+  background: #F8FAFC;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-inner);
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.strategy-img {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  object-fit: cover;
+  max-height: 220px;
+  background: #fff;
+}
+
+.strategy-visual-card h4 {
+  font-size: 0.88rem;
+  color: var(--color-text-title);
+  line-height: 1.55;
+}
+
+.strategy-visual-card p {
+  font-size: 0.8rem;
+  color: var(--color-text-body);
+  line-height: 1.7;
+}
+
+.strategy-example-box {
+  background: #FFFFFF;
+  border-right: 3px solid var(--color-teacher-accent);
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+}
+
+.teacher-note-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.teacher-note-label {
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--color-text-title);
+  line-height: 1.65;
+}
+
+.teacher-note-textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.81rem;
+  line-height: 1.65;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--color-border);
+  background: #F8FAFC;
+  color: var(--color-text-body);
+  resize: vertical;
+}
+
+.teacher-note-textarea:focus {
+  outline: none;
+  border-color: var(--color-teacher-accent);
+  background: #fff;
+}
