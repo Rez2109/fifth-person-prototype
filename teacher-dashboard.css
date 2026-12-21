@@ -1989,3 +1989,48 @@ body {
   border-radius: var(--radius-full);
   transition: width 0.1s linear;
 }
+
+
+/* تنظیم نهایی کارت‌های عنوان‌محور بدون برچسب ماژول/روز/دقیقه */
+.day-card-top {
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.day-card-top h4 {
+  flex: 1;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-text-title);
+}
+
+.day-card-top .day-status-pill {
+  flex-shrink: 0;
+}
+
+.accordion-trigger h4 {
+  flex: 1;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text-title);
+  line-height: 1.55;
+}
+
+.accordion-card {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.accordion-trigger {
+  padding: 0.95rem 1rem;
+}
+
+.accordion-chevron {
+  flex-shrink: 0;
+}
+
+.accordion-card.is-read .accordion-trigger h4::after {
+  content: " ✓";
+  color: var(--color-success);
+  font-weight: 800;
+}

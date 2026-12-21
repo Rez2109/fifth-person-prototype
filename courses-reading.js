@@ -446,7 +446,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       refreshAllUI();
       showCourseToast(pct === 100
-        ? 'روز اول با ۱۰۰٪ پیشرفت تکمیل و در استمرار روزانه ثبت شد!'
+        ? 'این درس با ۱۰۰٪ پیشرفت تکمیل و در استمرار شما ثبت شد!'
         : `پیشرفت شما ${toFarsi(pct)}٪ ذخیره شد. برای ۱۰۰٪، بخش‌های باقی‌مانده را تکمیل کنید.`);
     });
   }
@@ -483,20 +483,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // آکاردئون‌های فلش‌دار روز دوم
-  const accordionCards = document.querySelectorAll('#day2LessonView .accordion-card');
-  accordionCards.forEach(card => {
-    const idx = Number(card.getAttribute('data-accordion'));
+  // آکاردئون‌های فلش‌دار تمام بخش‌ها در هر دو درس
+  const allAccordionCards = document.querySelectorAll('#tabView-courses .accordion-card');
+  const trackedAccordionCards = document.querySelectorAll('#day2LessonView .accordion-card[data-accordion]');
+  allAccordionCards.forEach(card => {
     const trigger = card.querySelector('.accordion-trigger');
     if (!trigger) return;
 
     trigger.addEventListener('click', () => {
       const isOpen = card.classList.toggle('is-open');
       trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      if (isOpen && !day2State.openedAccordions[idx]) {
-        day2State.openedAccordions[idx] = true;
-        saveDay2State();
-        refreshAllUI();
+
+      if (!isOpen && card.id === 'blockVideo' && videoEl && !videoEl.paused) {
+        videoEl.pause();
+      }
+
+      if (card.hasAttribute('data-accordion')) {
+        const idx = Number(card.getAttribute('data-accordion'));
+        if (isOpen && !day2State.openedAccordions[idx]) {
+          day2State.openedAccordions[idx] = true;
+          saveDay2State();
+          refreshAllUI();
+        }
       }
     });
   });
@@ -595,8 +603,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       refreshAllUI();
       showCourseToast(pct2 === 100
-        ? 'روز دوم با ۱۰۰٪ پیشرفت تکمیل و در استمرار روزانه ثبت شد!'
-        : `پیشرفت روز دوم ${toFarsi(pct2)}٪ ذخیره شد. برای ۱۰۰٪، بخش‌های بازشو و آزمایش ۵ ثانیه‌ای را کامل کنید.`);
+        ? 'این درس با ۱۰۰٪ پیشرفت تکمیل و در استمرار شما ثبت شد!'
+        : `پیشرفت شما ${toFarsi(pct2)}٪ ذخیره شد. برای ۱۰۰٪، بخش‌های باقی‌مانده را تکمیل کنید.`);
     });
   }
 
@@ -663,14 +671,10 @@ document.addEventListener('DOMContentLoaded', () => {
       day2ConsistencyText.textContent = pct2 >= 80 ? 'انجام‌شده در برنامه روزانه ✓' : 'در انتظار تکمیل';
     }
 
-    accordionCards.forEach(card => {
+    trackedAccordionCards.forEach(card => {
       const idx = Number(card.getAttribute('data-accordion'));
       const isRead = Boolean(day2State.openedAccordions[idx]);
       card.classList.toggle('is-read', isRead);
-      const statusEl = card.querySelector('.accordion-status');
-      if (statusEl) {
-        statusEl.textContent = isRead ? 'مطالعه شد ✓' : 'مشاهده';
-      }
     });
 
     if (day2State.experimentDone && wmExperimentFeedback && btnStartWmTest) {
