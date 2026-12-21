@@ -1804,3 +1804,188 @@ body {
   border-color: var(--color-teacher-accent);
   background: #fff;
 }
+
+
+/* اهداف بولت‌پوینت روز اول و دوم */
+.lesson-objectives-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-text-title);
+  margin: 0.25rem 0 0.45rem;
+}
+
+.lesson-objectives-list {
+  padding-right: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.81rem;
+  color: var(--color-text-body);
+  line-height: 1.7;
+  margin-bottom: 0.75rem;
+}
+
+/* کارت‌های بازشوی فلش‌دار روز دوم */
+.accordion-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.accordion-card {
+  background: #F8FAFC;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.accordion-card.is-read {
+  border-color: #A7F3D0;
+}
+
+.accordion-card.is-open {
+  background: #FFFFFF;
+  border-color: var(--color-teacher-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.accordion-trigger {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0.8rem 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: right;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.accordion-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+}
+
+.accordion-title-group h4 {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-text-title);
+  line-height: 1.5;
+}
+
+.accordion-preview {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+.accordion-right-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.accordion-status {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: #E2E8F0;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.accordion-card.is-read .accordion-status {
+  background: var(--color-success-light);
+  color: #065F46;
+}
+
+.accordion-chevron {
+  color: var(--color-teacher-accent);
+  transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-card.is-open .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.accordion-body {
+  display: none;
+  padding: 0 0.85rem 0.9rem;
+  border-top: 1px solid var(--color-border);
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--color-text-body);
+  line-height: 1.72;
+}
+
+.accordion-card.is-open .accordion-body {
+  display: flex;
+  padding-top: 0.75rem;
+}
+
+.accordion-subpoint {
+  background: #F8FAFC;
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-border);
+}
+
+.accordion-subpoint strong {
+  color: var(--color-text-title);
+}
+
+/* آزمایش ۵ ثانیه‌ای حافظه فعال */
+.wm-experiment-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.wm-instruction {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-title);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.wm-tokens-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.wm-token-chip {
+  background: var(--color-teacher-light);
+  color: var(--color-teacher-accent);
+  border: 1px solid #C7D2FE;
+  border-radius: 10px;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.wm-timer-track {
+  width: 100%;
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.wm-timer-fill {
+  height: 100%;
+  background: var(--color-teacher-accent);
+  border-radius: var(--radius-full);
+  transition: width 0.1s linear;
+}

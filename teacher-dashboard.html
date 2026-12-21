@@ -231,7 +231,7 @@
           <!-- لیست روزهای ماژول ۱ -->
           <div class="module-section-header">
             <h3>ماژول ۱: مغز، توجه و امنیت روانی</h3>
-            <span class="module-meta">۳ روز</span>
+            <span class="module-meta">۴ روز</span>
           </div>
 
           <div id="courseDaysList" class="course-days-stack">
@@ -251,21 +251,37 @@
               </div>
             </article>
 
-            <article class="day-card is-locked" data-day="2" data-completion="0" data-consistency="needs_attention">
+            <article class="day-card" data-day="2" data-completion="0" data-consistency="needs_attention">
               <div class="day-card-top">
                 <span class="day-number-badge">روز ۲</span>
-                <span class="day-status-pill status-locked">به‌زودی</span>
+                <span id="day2StatusPill" class="day-status-pill status-pending">۰٪ تکمیل</span>
               </div>
-              <h4>معماری ذهن، توجه و حافظه فعال در کلاس درس</h4>
-              <p>تحلیل توجه و حافظه فعال در کلاس • حدود ۲۰ دقیقه</p>
+              <h4>نقش سامانه توجه و حافظه فعال در خواندن</h4>
+              <p>پرسش آغازین + ۳ بخش بازشو همراه با تصویر + آزمایش ۵ ثانیه‌ای + نظر شما • حدود ۱۵ دقیقه</p>
               <div class="progress-track">
-                <div class="progress-fill" style="width: 0%;"></div>
+                <div id="day2ProgressFill" class="progress-fill" style="width: 0%;"></div>
+              </div>
+              <div class="day-card-footer">
+                <span id="day2ConsistencyText" class="consistency-label">در انتظار انجام</span>
+                <button type="button" class="btn-open-day" data-open-day="2">ورود به روز ۲</button>
               </div>
             </article>
 
             <article class="day-card is-locked" data-day="3" data-completion="0" data-consistency="needs_attention">
               <div class="day-card-top">
                 <span class="day-number-badge">روز ۳</span>
+                <span class="day-status-pill status-locked">به‌زودی</span>
+              </div>
+              <h4>معماری ذهن در کلاس درس</h4>
+              <p>ویدیوی تعاملی و راهکارهای کلاس • حدود ۲۰ دقیقه</p>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 0%;"></div>
+              </div>
+            </article>
+
+            <article class="day-card is-locked" data-day="4" data-completion="0" data-consistency="needs_attention">
+              <div class="day-card-top">
+                <span class="day-number-badge">روز ۴</span>
                 <span class="day-status-pill status-locked">به‌زودی</span>
               </div>
               <h4>امنیت روانی در کلاس و آزمون پایان ماژول ۱</h4>
@@ -290,9 +306,12 @@
           <div class="lesson-header-card">
             <span class="course-tag-pill">ماژول ۱ • روز ۱ • حدود ۱۵ تا ۲۰ دقیقه</span>
             <h2>چرا خواندن برای برخی دانش‌آموزان سخت‌تر است</h2>
-            <p class="lesson-objectives-friendly">
-              امروز در حدود ۱۵ تا ۲۰ دقیقه با هم به این سه هدف می‌رسیم: در این ویدیو و تمرین‌های کوتاهش کنار هم می‌بینیم که چرا یادگیری خواندن، برخلاف حرف زدن، زمان و آموزش گام‌به‌گام می‌خواهد. قرار است نگاه تازه‌ای به مکث‌ها و کندخوانی دانش‌آموزان پیدا کنیم تا آن‌ها را نه نشانه کم‌کاری، بلکه نشانه‌ای از نیاز به تمرین درست ببینیم؛ و در نهایت یک تغییر ساده و بی‌هزینه را برای حمایت از بچه‌ها در کلاس فردا آماده کنیم.
-            </p>
+            <p class="lesson-objectives-title">امروز در حدود ۱۵ تا ۲۰ دقیقه با هم به این هدف‌ها می‌رسیم:</p>
+            <ul class="lesson-objectives-list">
+              <li>کنار هم ببینیم چرا یادگیری خواندن، برخلاف حرف زدن، به زمان و آموزش گام‌به‌گام نیاز دارد.</li>
+              <li>نگاه تازه‌ای به مکث‌ها و کندخوانی دانش‌آموزان پیدا کنیم تا آن‌ها را نه نشانه کم‌کاری، بلکه نشانه‌ای از نیاز به تمرین درست ببینیم.</li>
+              <li>دو راهکار ساده و بی‌هزینه را برای حمایت از دانش‌آموزان در همان کلاس عادی بررسی و آماده کنیم.</li>
+            </ul>
             <div class="progress-track">
               <div id="lessonHeaderProgressFill" class="progress-fill" style="width: 0%;"></div>
             </div>
@@ -427,6 +446,247 @@
             </div>
 
             <button type="button" id="btnCompleteDay1" class="btn-primary-course">ثبت و تکمیل روز اول</button>
+          </section>
+        </div>
+
+        <!-- نمای پ: صفحه درس روز دوم با بخش‌های بازشو و تصویر -->
+        <div id="day2LessonView" class="lesson-detail-view" style="display: none;">
+          <div class="lesson-top-bar">
+            <button type="button" id="btnBackToCourseHubDay2" class="btn-back-course">← بازگشت به برنامه دوره</button>
+            <span id="day2LessonProgressChip" class="lesson-progress-chip">۰٪ تکمیل</span>
+          </div>
+
+          <div class="lesson-header-card">
+            <span class="course-tag-pill">ماژول ۱ • روز ۲ • حدود ۱۵ دقیقه</span>
+            <h2>چرا خواندن بدون سامانه توجه و حافظه فعال ممکن نیست</h2>
+            <p class="lesson-objectives-title">امروز در حدود ۱۵ دقیقه با هم به این هدف‌ها می‌رسیم:</p>
+            <ul class="lesson-objectives-list">
+              <li>پشت صحنه خواندن یک جمله ساده فارسی را قدم‌به‌قدم ببینیم و نقش سامانه توجه و حافظه فعال را بشناسیم.</li>
+              <li>درک کنیم ویژگی‌های خط فارسی مانند نقطه‌ها و حذف نشانه‌ها چرا این دو بخش را درگیر می‌کند.</li>
+              <li>ببینیم چطور حواس‌پرتی لحظه‌ای و سنگینی تکلیف به‌طور دوطرفه روی خواندن دانش‌آموز اثر می‌گذارند.</li>
+            </ul>
+            <div class="progress-track">
+              <div id="day2HeaderProgressFill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- مقدمه همدلانه همراه با تصویر اصلی روز دوم -->
+          <section class="lesson-block-card">
+            <h3>پشت صحنه یک لحظه آشنا در کلاس درس</h3>
+            <p class="block-intro-note">
+              شما به‌عنوان معلم، هر روز از نزدیک می‌بینید که خواندن برای بسیاری از دانش‌آموزان ابتدایی کار ساده‌ای نیست و چه تلاش زیادی پشت خواندن هر خط کتاب وجود دارد. برای ما که سال‌هاست خواندن برایمان به یک مهارت خودکار تبدیل شده، گاهی سخت است دقیقاً ببینیم در همان دو ثانیه‌ای که چشم دانش‌آموز روی یک خط حرکت می‌کند، درون ذهنش چه مراحل پنهانی در حال اجراست. بیایید کنار هم، مثل یک فیلم آهسته، وارد لحظه‌ای شویم که دانش‌آموز می‌خواهد جمله ساده <strong>«پروانه روی گل نشست.»</strong> را از روی کتاب فارسی بخواند.
+            </p>
+            <img src="assets/day2-parvaneh-attention-wm.jpg" alt="نقش سامانه توجه و حافظه فعال در خواندن جمله پروانه روی گل نشست" class="strategy-img">
+          </section>
+
+          <!-- بخش ۱: پرسش آغازین • ۱۵٪ -->
+          <section class="lesson-block-card" id="day2BlockWarmup">
+            <div class="block-header-row">
+              <span class="block-step-badge">۱. پرسش آغازین • ۲ دقیقه</span>
+              <span class="block-weight-badge">۱۵٪</span>
+            </div>
+            <p class="block-question-text">
+              در کلاس دو دانش‌آموز داریم: اولی با دیدن حرف اول کلمه عجولانه حدس می‌زند و دومی تک‌تک صداها را می‌خواند اما تا به آخر کلمه می‌رسد اولش را فراموش می‌کند. به نظر شما آیا این دو نفر به یک نوع کمک یکسان نیاز دارند؟
+            </p>
+            <div class="options-stack" id="day2WarmupOptions">
+              <button type="button" class="option-btn" data-day2-warmup="a">بله، هر دو فقط با تذکر بیشتر برای دقت کردن مشکلشان حل می‌شود.</button>
+              <button type="button" class="option-btn" data-day2-warmup="b">خیر، اولی بیشتر در کنترل عجله و نگاه روی حروف و دومی در نگه داشتن موقت صداها به حمایت نیاز دارد.</button>
+              <button type="button" class="option-btn" data-day2-warmup="c">هر دو هنوز حروف الفبا را یاد نگرفته‌اند و باید الفبا را از ابتدا بخوانند.</button>
+            </div>
+            <div id="day2WarmupFeedback" class="inline-feedback" style="display: none;"></div>
+          </section>
+
+          <!-- بخش ۲: بررسی گام‌به‌گام با کارت‌های بازشوی فلش‌دار • ۵۰٪ -->
+          <section class="lesson-block-card" id="day2BlockAccordions">
+            <div class="block-header-row">
+              <span class="block-step-badge">۲. بررسی گام‌به‌گام • ۸ دقیقه</span>
+              <span class="block-weight-badge">۵۰٪</span>
+            </div>
+            <p class="block-intro-note">
+              برای جلوگیری از شلوغی متن، توضیحات هر بخش بسته است. روی فلش کنار هر عنوان بزنید تا مرحله‌به‌مرحله باز شود:
+            </p>
+
+            <div class="accordion-stack">
+              <!-- آکاردئون ۱ -->
+              <article class="accordion-card" data-accordion="0">
+                <button type="button" class="accordion-trigger" aria-expanded="false">
+                  <div class="accordion-title-group">
+                    <h4>گام اول: نقش سامانه توجه در ورود دقیق اطلاعات</h4>
+                    <span class="accordion-preview">چطور نگاه دانش‌آموز شلوغی صفحه را کنار می‌زند و نقطه‌ها را دقیق می‌بیند؟</span>
+                  </div>
+                  <div class="accordion-right-meta">
+                    <span class="accordion-status">مشاهده</span>
+                    <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                </button>
+                <div class="accordion-body">
+                  <p>
+                    پیش از آنکه ذهن بتواند صدایی تولید کند یا معنایی بسازد، باید نشانه‌های درست را از روی صفحه کتاب بردارد؛ صفحه‌ای که پر از خط‌های نزدیک به هم، تصاویر رنگی و صدای حرکت در کلاس است. در این شرایط، سامانه توجه چهار کار دقیق انجام می‌دهد:
+                  </p>
+                  <div class="accordion-subpoint">
+                    <strong>الف. فیلتر کردن شلوغی و قفل شدن روی هدف:</strong>
+                    سامانه توجه مثل یک چراغ‌قوه دقیق عمل می‌کند و نور نگاه را فقط روی اولین کلمه یعنی «پروانه» متمرکز می‌کند تا چشم میان خط‌ها و تصاویر سرگردان نشود.
+                  </div>
+                  <div class="accordion-subpoint">
+                    <strong>ب. تفکیک جزئیات ریز در خط فارسی:</strong>
+                    در خط فارسی بسیاری از حروف بدنه یکسانی دارند و تنها در تعداد یا جای نقطه‌ها فرق می‌کنند؛ مثل ب، پ، ت، ث و ج، چ، ح، خ. چشم باید با نظم از راست به چپ تک‌تک حروف و نقطه‌ها را بررسی کند تا «پروانه» با «ترانه» یا «توت» با «نون» اشتباه نشود.
+                  </div>
+                  <div class="accordion-subpoint">
+                    <strong>پ. ترمز گرفتن روی حدس‌های عجولانه:</strong>
+                    در زبان فارسی کلمات هم‌آغاز فراوانند؛ مثل «پرنده» و «پروانه»، یا «آبی» و «آسمان». سامانه توجه ترمز ذهن را می‌کشد تا دانش‌آموز با دیدن دو حرف اول حدس نزند و تا آخرین حرف یعنی «ه» صبر کند.
+                  </div>
+                  <div class="accordion-subpoint">
+                    <strong>ت. نگه داشتن انرژی نگاه تا پایان متن:</strong>
+                    اگر انرژی توجه زود خالی شود، دانش‌آموز خط اول و دوم را دقیق می‌خواند اما از خط سوم نگاهش می‌پرد، کلمات را جا می‌اندازد یا به خط پایین سر می‌خورد.
+                  </div>
+                  <p class="strategy-example-box">
+                    <strong>نتیجه گام اول:</strong> بدون همراهی سامانه توجه، حتی دانش‌آموزی که الفبا را کامل بلد است، نمی‌تواند نشانه‌های دقیق را از روی کاغذ وارد ذهنش کند.
+                  </p>
+                </div>
+              </article>
+
+              <!-- آکاردئون ۲ -->
+              <article class="accordion-card" data-accordion="1">
+                <button type="button" class="accordion-trigger" aria-expanded="false">
+                  <div class="accordion-title-group">
+                    <h4>گام دوم: نقش حافظه فعال در ساختن کلمه و معنا</h4>
+                    <span class="accordion-preview">تخته یادداشت کوچک ذهن چطور صداها و کلمات جمله را کنار هم نگه می‌دارد؟</span>
+                  </div>
+                  <div class="accordion-right-meta">
+                    <span class="accordion-status">مشاهده</span>
+                    <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                </button>
+                <div class="accordion-body">
+                  <p>
+                    حافظه فعال انبار بلندمدت نیست؛ بلکه مثل یک تخته یادداشت کوچک و موقت در ذهن است که اطلاعات فقط چند ثانیه روی آن می‌مانند. این فضا هنگام خواندن باید سه کار هم‌زمان انجام دهد:
+                  </p>
+                  <div class="accordion-subpoint">
+                    <strong>الف. زنده نگه داشتن صداها تا پایان کلمه:</strong>
+                    وقتی چشم به حرف چهارم کلمه «پروانه» می‌رسد، دیگر روی حرف اول نیست. حافظه فعال صداهای «پَـ» و «ر» را نگه می‌دارد تا با رسیدن «وا» و «نه»، کل کلمه ساخته شود. اگر این تخته زود پاک شود، دانش‌آموز در کلمات بلندی مثل «کتاب‌خانه» یا «دوچرخه‌سواری» اول کلمه را فراموش می‌کند.
+                  </div>
+                  <div class="accordion-subpoint">
+                    <strong>ب. حفظ جای چشم و نظم صفحه:</strong>
+                    هم‌زمان باید به خاطر بسپارد که دقیقاً روی کدام کلمه از کدام خط قرار دارد و جهت خواندن از راست به چپ است. اگر این اطلاعات موقت از دست برود، دانش‌آموز وسط کلمه یا وسط خط گم می‌شود.
+                  </div>
+                  <div class="accordion-subpoint">
+                    <strong>پ. نگه داشتن کلمات قبلی برای ساختن معنای جمله:</strong>
+                    برای فهمیدن جمله «پروانه روی گل نشست.» باید هم کلمه جدید خوانده شود و هم کلمات قبلی روی تخته ذهن بمانند. همچنین در پایه‌های بالاتر که فتحه، کسره و ضمه حذف می‌شوند، حافظه فعال باید بافت جمله را نگه دارد تا کلماتی مانند «شیر» یا «سرد» درست خوانده و فهمیده شوند.
+                  </div>
+                  <p class="strategy-example-box">
+                    <strong>نتیجه گام دوم:</strong> اگر تمام ظرفیت حافظه فعال صرف تلفظ کردن تک‌تک حروف شود، دیگر جایی برای نگه داشتن معنای جمله نمی‌ماند.
+                  </p>
+                </div>
+              </article>
+
+              <!-- آکاردئون ۳ -->
+              <article class="accordion-card" data-accordion="2">
+                <button type="button" class="accordion-trigger" aria-expanded="false">
+                  <div class="accordion-title-group">
+                    <h4>چرخه دوطرفه: پیوند سامانه توجه و حافظه فعال در کلاس</h4>
+                    <span class="accordion-preview">چرا یک حواس‌پرتی دوثانیه‌ای کل جمله را پاک می‌کند و سنگینی کار توجه را می‌ریزد؟</span>
+                  </div>
+                  <div class="accordion-right-meta">
+                    <span class="accordion-status">مشاهده</span>
+                    <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                </button>
+                <div class="accordion-body">
+                  <img src="assets/day2-attention-wm-cycle.jpg" alt="چرخه دوطرفه سامانه توجه و حافظه فعال در کلاس" class="strategy-img">
+                  <div class="accordion-subpoint">
+                    <strong>۱. وقتی توجه دو ثانیه پرت می‌شود، حافظه فعال خالی می‌شود:</strong>
+                    وقتی مداد هم‌کلاسی می‌افتد، کسی وسط خواندن کلمه را صدا می‌زند، یا ناگهان گفته می‌شود «بلندتر بخوان!»، صداها و کلماتی که با زحمت روی تخته ذهن چیده شده بودند به‌یک‌باره پاک می‌شوند و دانش‌آموز باید دوباره از اول جمله شروع کند.
+                  </div>
+                  <div class="accordion-subpoint">
+                    <strong>۲. وقتی حافظه فعال سرریز می‌شود، توجه هم فرو می‌ریزد:</strong>
+                    وقتی متن شلوغ است یا چند خواسته هم‌زمان مطرح می‌شود، فضای محدود ذهن پر می‌شود. دانش‌آموز ممکن است ساکت به صفحه خیره شود و از بیرون حواس‌پرت به نظر برسد، در حالی که ریشه آن سنگینی و سرریز شدن حافظه فعال است.
+                  </div>
+                  <p class="strategy-example-box">
+                    <strong>دو سوال روشن برای کلاس:</strong> آیا مشکل این دانش‌آموز در ورود اطلاعات و هدایت نگاه است، یا در نگه داشتن صداها و کلمات برای چند ثانیه؟
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- بخش ۳: آزمایش کوتاه ۵ ثانیه‌ای حافظه فعال • ۲۰٪ -->
+          <section class="lesson-block-card" id="day2BlockExperiment">
+            <div class="block-header-row">
+              <span class="block-step-badge">۳. تجربه ۵ ثانیه‌ای حافظه فعال • ۳ دقیقه</span>
+              <span class="block-weight-badge">۲۰٪</span>
+            </div>
+            <p class="block-intro-note">
+              بیایید خودمان ظرف ۵ ثانیه حس کنیم فضای موقت ذهن هنگام نگه داشتن صداهای ناآشنا چطور کار می‌کند.
+            </p>
+            <div id="wmExperimentStage" class="wm-experiment-stage">
+              <button type="button" id="btnStartWmTest" class="btn-secondary-done">شروع آزمایش ۵ ثانیه‌ای</button>
+              <div id="wmTokensDisplay" style="display: none;">
+                <p class="wm-instruction">ترتیب این پنج بخش را فقط با نگاه به خاطر بسپارید:</p>
+                <div class="wm-tokens-row">
+                  <span class="wm-token-chip">پَر</span>
+                  <span class="wm-token-chip">گُل</span>
+                  <span class="wm-token-chip">تاب</span>
+                  <span class="wm-token-chip">شَب</span>
+                  <span class="wm-token-chip">سَنگ</span>
+                </div>
+                <div class="wm-timer-track">
+                  <div id="wmTimerFill" class="wm-timer-fill" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div id="wmQuestionBox" style="display: none;">
+                <p class="block-question-text">کدام ترتیب دقیقاً همان چیزی است که دیدید؟</p>
+                <div class="options-stack" id="wmOrderOptions">
+                  <button type="button" class="option-btn" data-wm-opt="wrong1">پَر • تاب • گُل • شَب • سَنگ</button>
+                  <button type="button" class="option-btn" data-wm-opt="correct">پَر • گُل • تاب • شَب • سَنگ</button>
+                  <button type="button" class="option-btn" data-wm-opt="wrong2">گُل • پَر • تاب • سَنگ • شَب</button>
+                </div>
+                <div id="wmExperimentFeedback" class="inline-feedback" style="display: none;"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- بخش ۴: مشاهده معلم در کلاس • ۱۵٪ -->
+          <section class="lesson-block-card" id="day2BlockReflection">
+            <div class="block-header-row">
+              <span class="block-step-badge">۴. مشاهده شما در کلاس • ۲ دقیقه</span>
+              <span class="block-weight-badge">۱۵٪</span>
+            </div>
+            <p class="block-intro-note">
+              <strong>در کلاس خودتان کدام یک از نشانه‌های زیر را بیشتر می‌بینید؟</strong>
+            </p>
+            <div class="checklist-stack">
+              <label class="checklist-item">
+                <input type="checkbox" class="day2-sign-check" value="impulsive-guessing">
+                <span>عجله در حدس زدن کلمه از روی حرف اول</span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="day2-sign-check" value="missing-dots">
+                <span>جا انداختن نقطه‌ها یا پریدن روی خط‌ها</span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="day2-sign-check" value="wm-forget">
+                <span>فراموش کردن اول کلمه بلند یا دستورهای چندمرحله‌ای</span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" class="day2-sign-check" value="none">
+                <span>هیچ‌کدام</span>
+              </label>
+            </div>
+
+            <div class="teacher-note-box">
+              <label for="teacherDay2Note" class="teacher-note-label">
+                وقتی دانش‌آموزی در کلاستان دچار یکی از این حالت‌ها می‌شود، شما معمولاً در آن لحظه چه کارهایی انجام می‌دهید؟
+              </label>
+              <textarea id="teacherDay2Note" class="teacher-note-textarea" rows="3" placeholder="تجربه یا واکنش همیشگی خودتان را اینجا بنویسید..."></textarea>
+            </div>
+
+            <button type="button" id="btnCompleteDay2" class="btn-primary-course">ثبت و تکمیل روز دوم</button>
           </section>
         </div>
 

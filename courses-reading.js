@@ -3,6 +3,7 @@
  */
 document.addEventListener('DOMContentLoaded', () => {
   const STORAGE_KEY = 'reading_course_day1_v2';
+  const STORAGE_KEY_DAY2 = 'reading_course_day2_v1';
 
   const defaultState = {
     warmupChoice: null,
@@ -14,7 +15,17 @@ document.addEventListener('DOMContentLoaded', () => {
     activeStreakDays: 0
   };
 
+  const defaultDay2State = {
+    warmupChoice: null,
+    openedAccordions: [false, false, false],
+    experimentDone: false,
+    selectedSigns: [],
+    teacherNote: '',
+    completedDate: null
+  };
+
   let state = loadState();
+  let day2State = loadDay2State();
 
   function loadState() {
     try {
@@ -25,9 +36,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function loadDay2State() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_DAY2);
+      return saved ? { ...defaultDay2State, ...JSON.parse(saved) } : { ...defaultDay2State };
+    } catch {
+      return { ...defaultDay2State };
+    }
+  }
+
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore storage quota issues in restricted browsers
+    }
+  }
+
+  function saveDay2State() {
+    try {
+      localStorage.setItem(STORAGE_KEY_DAY2, JSON.stringify(day2State));
     } catch {
       // Ignore storage quota issues in restricted browsers
     }
@@ -57,31 +85,57 @@ document.addEventListener('DOMContentLoaded', () => {
     return Math.min(100, pct);
   }
 
+  // محاسبه درصد پیشرفت روز دوم: ۱۵٪ آغازین + ۵۰٪ سه بخش بازشو + ۲۰٪ آزمایش ۵ ثانیه‌ای + ۱۵٪ مشاهده کلاس
+  function calculateDay2Percent() {
+    let pct = 0;
+    if (day2State.warmupChoice) pct += 15;
+    const openedCount = day2State.openedAccordions.filter(Boolean).length;
+    pct += Math.round((openedCount / 3) * 50);
+    if (day2State.experimentDone) pct += 20;
+    if (day2State.selectedSigns.length > 0 || day2State.teacherNote.trim().length > 0) pct += 15;
+    return Math.min(100, pct);
+  }
+
   // ------------------------------------------------------------------------
-  // ۱. ناوبری بین صفحه اصلی دوره و صفحه روز اول
+  // ۱. ناوبری بین صفحه اصلی دوره، روز اول و روز دوم
   // ------------------------------------------------------------------------
   const courseHub = document.getElementById('readingCourseHub');
   const day1View = document.getElementById('day1LessonView');
+  const day2View = document.getElementById('day2LessonView');
   const btnStartDay1 = document.getElementById('btnStartDay1');
   const btnBackToHub = document.getElementById('btnBackToCourseHub');
-  const openDayButtons = document.querySelectorAll('[data-open-day="1"]');
+  const btnBackToHubDay2 = document.getElementById('btnBackToCourseHubDay2');
+  const openDay1Buttons = document.querySelectorAll('[data-open-day="1"]');
+  const openDay2Buttons = document.querySelectorAll('[data-open-day="2"]');
 
   function openDay1() {
     if (courseHub) courseHub.style.display = 'none';
+    if (day2View) day2View.style.display = 'none';
     if (day1View) day1View.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openDay2() {
+    if (courseHub) courseHub.style.display = 'none';
+    if (day1View) day1View.style.display = 'none';
+    if (day2View) day2View.style.display = 'block';
+    if (videoEl && !videoEl.paused) videoEl.pause();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function openHub() {
     if (day1View) day1View.style.display = 'none';
+    if (day2View) day2View.style.display = 'none';
     if (courseHub) courseHub.style.display = 'block';
     if (videoEl && !videoEl.paused) videoEl.pause();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   if (btnStartDay1) btnStartDay1.addEventListener('click', openDay1);
-  openDayButtons.forEach(btn => btn.addEventListener('click', openDay1));
+  openDay1Buttons.forEach(btn => btn.addEventListener('click', openDay1));
+  openDay2Buttons.forEach(btn => btn.addEventListener('click', openDay2));
   if (btnBackToHub) btnBackToHub.addEventListener('click', openHub);
+  if (btnBackToHubDay2) btnBackToHubDay2.addEventListener('click', openHub);
 
   // ------------------------------------------------------------------------
   // ۲. تقویم استمرار ۲۰ روزه و فیلترهای دوره
@@ -92,9 +146,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderStreakCalendar() {
     if (!streakGrid) return;
-    const pct = calculateDay1Percent();
-    const isDay1Active = pct >= 80;
-    const activeDays = isDay1Active ? Math.max(1, state.activeStreakDays) : 0;
+    const pct1 = calculateDay1Percent();
+    const pct2 = calculateDay2Percent();
+    let activeDays = 0;
+    if (pct1 >= 80) activeDays += 1;
+    if (pct2 >= 80) activeDays += 1;
+    state.activeStreakDays = activeDays;
 
     if (streakBadgePill) {
       streakBadgePill.textContent = `${toFarsi(activeDays)} از ۲۰ روز`;
@@ -115,8 +172,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (activeDays >= 20) {
         recognitionBanner.textContent = 'تبریک! شما ۲۰ روز متوالی را با موفقیت تکمیل کردید و نشان «معلم پیشرو» برای شما ثبت شد.';
         recognitionBanner.classList.add('is-achieved');
-      } else if (isDay1Active) {
-        recognitionBanner.textContent = 'روز اول با موفقیت در کارنامه پیوستگی شما ثبت شد. ۱۹ روز تا نشان تقدیر «معلم پیشرو».';
+      } else if (activeDays > 0) {
+        recognitionBanner.textContent = `${toFarsi(activeDays)} روز فعال در کارنامه پیوستگی شما ثبت شد. ${toFarsi(20 - activeDays)} روز تا نشان تقدیر «معلم پیشرو».`;
         recognitionBanner.classList.remove('is-achieved');
       } else {
         recognitionBanner.textContent = 'با تکمیل پیوسته ۲۰ روز، گواهی و نشان تقدیر «معلم پیشرو» برای شما ثبت می‌شود.';
@@ -395,7 +452,156 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ------------------------------------------------------------------------
-  // ۶. همگام‌سازی کامل رابط کاربری
+  // ۶. منطق تعاملی روز دوم: پرسش آغازین، کارت‌های بازشو، آزمایش ۵ ثانیه‌ای و نظر معلم
+  // ------------------------------------------------------------------------
+  const day2WarmupFeedback = document.getElementById('day2WarmupFeedback');
+  const day2WarmupButtons = document.querySelectorAll('#day2WarmupOptions .option-btn');
+
+  function renderDay2Warmup() {
+    day2WarmupButtons.forEach(btn => {
+      const val = btn.getAttribute('data-day2-warmup');
+      btn.classList.toggle('selected', val === day2State.warmupChoice);
+      btn.classList.remove('is-correct', 'is-wrong');
+      if (val === day2State.warmupChoice) {
+        btn.classList.add(val === 'b' ? 'is-correct' : 'is-wrong');
+      }
+    });
+    if (day2State.warmupChoice && day2WarmupFeedback) {
+      day2WarmupFeedback.style.display = 'block';
+      day2WarmupFeedback.textContent = day2State.warmupChoice === 'b'
+        ? 'دقیقاً؛ این دو دانش‌آموز به دو حمایت متفاوت نیاز دارند. در ادامه، روی فلش هر بخش بزنید تا جزئیات را قدم‌به‌قدم ببینید.'
+        : 'پاسخ شما ثبت شد. در بخش‌های بازشوی پایین می‌بینیم چرا اولی به کنترل عجله و نگاه، و دومی به سبک کردن بار حافظه فعال نیاز دارد.';
+    }
+  }
+
+  day2WarmupButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      day2State.warmupChoice = btn.getAttribute('data-day2-warmup');
+      saveDay2State();
+      renderDay2Warmup();
+      refreshAllUI();
+    });
+  });
+
+  // آکاردئون‌های فلش‌دار روز دوم
+  const accordionCards = document.querySelectorAll('#day2LessonView .accordion-card');
+  accordionCards.forEach(card => {
+    const idx = Number(card.getAttribute('data-accordion'));
+    const trigger = card.querySelector('.accordion-trigger');
+    if (!trigger) return;
+
+    trigger.addEventListener('click', () => {
+      const isOpen = card.classList.toggle('is-open');
+      trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (isOpen && !day2State.openedAccordions[idx]) {
+        day2State.openedAccordions[idx] = true;
+        saveDay2State();
+        refreshAllUI();
+      }
+    });
+  });
+
+  // آزمایش ۵ ثانیه‌ای حافظه فعال
+  const btnStartWmTest = document.getElementById('btnStartWmTest');
+  const wmTokensDisplay = document.getElementById('wmTokensDisplay');
+  const wmTimerFill = document.getElementById('wmTimerFill');
+  const wmQuestionBox = document.getElementById('wmQuestionBox');
+  const wmExperimentFeedback = document.getElementById('wmExperimentFeedback');
+  const wmOrderButtons = document.querySelectorAll('#wmOrderOptions .option-btn');
+  let wmInterval = null;
+
+  if (btnStartWmTest) {
+    btnStartWmTest.addEventListener('click', () => {
+      if (wmInterval) clearInterval(wmInterval);
+      btnStartWmTest.style.display = 'none';
+      if (wmQuestionBox) wmQuestionBox.style.display = 'none';
+      if (wmTokensDisplay) wmTokensDisplay.style.display = 'block';
+      if (wmTimerFill) wmTimerFill.style.width = '100%';
+
+      let remainingMs = 5000;
+      const stepMs = 100;
+      wmInterval = setInterval(() => {
+        remainingMs -= stepMs;
+        const widthPct = Math.max(0, (remainingMs / 5000) * 100);
+        if (wmTimerFill) wmTimerFill.style.width = `${widthPct}%`;
+        if (remainingMs <= 0) {
+          clearInterval(wmInterval);
+          wmInterval = null;
+          if (wmTokensDisplay) wmTokensDisplay.style.display = 'none';
+          if (wmQuestionBox) wmQuestionBox.style.display = 'block';
+        }
+      }, stepMs);
+    });
+  }
+
+  wmOrderButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const val = btn.getAttribute('data-wm-opt');
+      wmOrderButtons.forEach(b => b.classList.remove('selected', 'is-correct', 'is-wrong'));
+      btn.classList.add('selected', val === 'correct' ? 'is-correct' : 'is-wrong');
+      if (wmExperimentFeedback) {
+        wmExperimentFeedback.style.display = 'block';
+        wmExperimentFeedback.textContent = val === 'correct'
+          ? 'عالی! حتی برای ذهن بزرگسال، نگه داشتن ترتیب این پنج بخش کوتاه کار آسانی نیست. دقیقاً همین فشار را دانش‌آموز هنگام خواندن یک کلمه پنج‌حرفی ناآشنا تجربه می‌کند.'
+          : 'دقیقاً همینه؛ ترتیب دقیق گزینه دوم بود: پَر • گُل • تاب • شَب • سَنگ. این فشار کوتاه نشان می‌دهد چرا دانش‌آموز کلاس اول هنگام رسیدن به آخر کلمه، اولش را فراموش می‌کند.';
+      }
+      day2State.experimentDone = true;
+      saveDay2State();
+      refreshAllUI();
+    });
+  });
+
+  // چک‌لیست و یادداشت معلم در روز دوم
+  const day2SignInputs = document.querySelectorAll('.day2-sign-check');
+  day2SignInputs.forEach(input => {
+    input.checked = day2State.selectedSigns.includes(input.value);
+    input.addEventListener('change', () => {
+      if (input.value === 'none' && input.checked) {
+        day2SignInputs.forEach(other => {
+          if (other.value !== 'none') other.checked = false;
+        });
+      } else if (input.value !== 'none' && input.checked) {
+        day2SignInputs.forEach(other => {
+          if (other.value === 'none') other.checked = false;
+        });
+      }
+      day2State.selectedSigns = Array.from(day2SignInputs).filter(i => i.checked).map(i => i.value);
+      saveDay2State();
+      refreshAllUI();
+    });
+  });
+
+  const teacherDay2NoteInput = document.getElementById('teacherDay2Note');
+  if (teacherDay2NoteInput) {
+    teacherDay2NoteInput.value = day2State.teacherNote || '';
+    teacherDay2NoteInput.addEventListener('input', () => {
+      day2State.teacherNote = teacherDay2NoteInput.value;
+      saveDay2State();
+      refreshAllUI();
+    });
+  }
+
+  const btnCompleteDay2 = document.getElementById('btnCompleteDay2');
+  if (btnCompleteDay2) {
+    btnCompleteDay2.addEventListener('click', () => {
+      if (day2State.selectedSigns.length === 0 && day2State.teacherNote.trim().length === 0) {
+        showCourseToast('لطفاً یک نشانه را انتخاب کنید یا تجربه خودتان را بنویسید.');
+        return;
+      }
+      const pct2 = calculateDay2Percent();
+      if (pct2 >= 80) {
+        day2State.completedDate = new Date().toISOString().slice(0, 10);
+        saveDay2State();
+      }
+      refreshAllUI();
+      showCourseToast(pct2 === 100
+        ? 'روز دوم با ۱۰۰٪ پیشرفت تکمیل و در استمرار روزانه ثبت شد!'
+        : `پیشرفت روز دوم ${toFarsi(pct2)}٪ ذخیره شد. برای ۱۰۰٪، بخش‌های بازشو و آزمایش ۵ ثانیه‌ای را کامل کنید.`);
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // ۷. همگام‌سازی کامل رابط کاربری روز اول و روز دوم
   // ------------------------------------------------------------------------
   function refreshAllUI() {
     const pct = calculateDay1Percent();
@@ -433,7 +639,49 @@ document.addEventListener('DOMContentLoaded', () => {
       btnMarkReading.textContent = state.readingDone ? '✓ راهکارها ثبت شد' : 'راهکارها و مثال‌ها را دیدم ✓';
     }
 
+    // همگام‌سازی روز دوم
+    const pct2 = calculateDay2Percent();
+    const day2Card = document.querySelector('.day-card[data-day="2"]');
+    const day2StatusPill = document.getElementById('day2StatusPill');
+    const day2ProgressFill = document.getElementById('day2ProgressFill');
+    const day2ConsistencyText = document.getElementById('day2ConsistencyText');
+    const day2LessonProgressChip = document.getElementById('day2LessonProgressChip');
+    const day2HeaderProgressFill = document.getElementById('day2HeaderProgressFill');
+
+    if (day2Card) {
+      day2Card.setAttribute('data-completion', String(pct2));
+      day2Card.setAttribute('data-consistency', pct2 >= 80 ? 'on_time' : 'needs_attention');
+    }
+    if (day2StatusPill) {
+      day2StatusPill.textContent = `${toFarsi(pct2)}٪ تکمیل`;
+      day2StatusPill.className = `day-status-pill ${pct2 === 100 ? 'status-done' : 'status-pending'}`;
+    }
+    if (day2ProgressFill) day2ProgressFill.style.width = `${pct2}%`;
+    if (day2HeaderProgressFill) day2HeaderProgressFill.style.width = `${pct2}%`;
+    if (day2LessonProgressChip) day2LessonProgressChip.textContent = `${toFarsi(pct2)}٪ تکمیل`;
+    if (day2ConsistencyText) {
+      day2ConsistencyText.textContent = pct2 >= 80 ? 'انجام‌شده در برنامه روزانه ✓' : 'در انتظار تکمیل';
+    }
+
+    accordionCards.forEach(card => {
+      const idx = Number(card.getAttribute('data-accordion'));
+      const isRead = Boolean(day2State.openedAccordions[idx]);
+      card.classList.toggle('is-read', isRead);
+      const statusEl = card.querySelector('.accordion-status');
+      if (statusEl) {
+        statusEl.textContent = isRead ? 'مطالعه شد ✓' : 'مشاهده';
+      }
+    });
+
+    if (day2State.experimentDone && wmExperimentFeedback && btnStartWmTest) {
+      if (wmQuestionBox && wmQuestionBox.style.display === 'none' && wmTokensDisplay && wmTokensDisplay.style.display === 'none') {
+        btnStartWmTest.textContent = 'تکرار آزمایش ۵ ثانیه‌ای';
+        btnStartWmTest.style.display = 'inline-flex';
+      }
+    }
+
     renderWarmup();
+    renderDay2Warmup();
     renderStreakCalendar();
     applyCourseFilters();
   }
