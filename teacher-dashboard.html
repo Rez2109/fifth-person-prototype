@@ -261,13 +261,17 @@
               </div>
             </article>
 
-            <article class="day-card is-locked" data-day="3" data-completion="0" data-consistency="needs_attention">
+            <article class="day-card" data-day="3" data-completion="0" data-consistency="needs_attention">
               <div class="day-card-top">
                 <h4>معماری ذهن در کلاس درس</h4>
-                <span class="day-status-pill status-locked">به‌زودی</span>
+                <span id="day3StatusPill" class="day-status-pill status-pending">۰٪ تکمیل</span>
               </div>
               <div class="progress-track">
-                <div class="progress-fill" style="width: 0%;"></div>
+                <div id="day3ProgressFill" class="progress-fill" style="width: 0%;"></div>
+              </div>
+              <div class="day-card-footer">
+                <span id="day3ConsistencyText" class="consistency-label">در انتظار انجام</span>
+                <button type="button" class="btn-open-day" data-open-day="3">مشاهده درس</button>
               </div>
             </article>
 
@@ -702,6 +706,190 @@
                 </div>
 
                 <button type="button" id="btnCompleteDay2" class="btn-primary-course">ثبت و تکمیل</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- نمای ت: صفحه درس سوم با بخش‌های بازشوی عنوان‌محور و ویدیوی دوم -->
+        <div id="day3LessonView" class="lesson-detail-view" style="display: none;">
+          <div class="lesson-top-bar">
+            <button type="button" id="btnBackToCourseHubDay3" class="btn-back-course">← بازگشت به برنامه دوره</button>
+            <span id="day3LessonProgressChip" class="lesson-progress-chip">۰٪ تکمیل</span>
+          </div>
+
+          <div class="lesson-header-card">
+            <h2>معماری ذهن در کلاس درس</h2>
+            <div class="progress-track">
+              <div id="day3HeaderProgressFill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="accordion-stack">
+            <!-- آکاردئون اهداف -->
+            <article class="accordion-card">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <h4>اهداف این درس</h4>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-body">
+                <ul class="lesson-objectives-list">
+                  <li>ببینیم چرا تذکر ساده «دقت کن» معمولاً گره خواندن دانش‌آموز را باز نمی‌کند و در توجه چه بخش‌های متفاوتی درگیرند.</li>
+                  <li>متوجه شویم چرا تمرین‌های تمرکز و حافظه وقتی نتیجه واقعی می‌دهند که دقیقاً روی حروف و متن کتاب درسی انجام شوند، نه در بازی‌های جدا از خواندن.</li>
+                  <li>دو تنظیم ساده و کاربردی برای کاهش حدس‌های عجولانه و سبک کردن بار حافظه دانش‌آموز در کلاس بررسی کنیم.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- یادآوری کوتاه از درس قبل -->
+            <article class="accordion-card" id="day3BlockRecall">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <h4>یادآوری کوتاه از درس قبل</h4>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-body">
+                <p class="block-question-text">
+                  <strong>سوال ۱:</strong> دانش‌آموزی کلمه «پروانه» را «ترانه» می‌خواند یا با دیدن حرف اول کلمه عجولانه حدس می‌زند. در این لحظه بیشتر کدام بخش درگیر است؟
+                </p>
+                <div class="options-stack" id="day3RecallQ1Options">
+                  <button type="button" class="option-btn" data-day3-q1="correct">سامانه توجه در دیدن جزئیات حروف و مهار عجله</button>
+                  <button type="button" class="option-btn" data-day3-q1="wrong">ندانستن معنای کلمات در گفتار روزمره</button>
+                </div>
+                <div id="day3RecallQ1Feedback" class="inline-feedback" style="display: none;"></div>
+
+                <p class="block-question-text" style="margin-top: 0.9rem;">
+                  <strong>سوال ۲:</strong> دانش‌آموز سه کلمه اول جمله را می‌خواند اما با افتادن مداد هم‌کلاسی و یک تذکر ناگهانی، کل جمله از ذهنش می‌پرد. چرا این اتفاق می‌افتد؟
+                </p>
+                <div class="options-stack" id="day3RecallQ2Options">
+                  <button type="button" class="option-btn" data-day3-q2="correct">وقتی توجه برای لحظه‌ای پرت می‌شود، اطلاعات موقت روی حافظه فعال هم پاک می‌شود.</button>
+                  <button type="button" class="option-btn" data-day3-q2="wrong">چون دانش‌آموز حروف الفبا را فراموش کرده است.</button>
+                </div>
+                <div id="day3RecallQ2Feedback" class="inline-feedback" style="display: none;"></div>
+              </div>
+            </article>
+
+            <!-- ویدیوی آموزشی و پرسش‌های میانی -->
+            <article class="accordion-card" id="day3BlockVideo">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <h4>ویدیوی آموزشی و پرسش‌های میانی</h4>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-body">
+                <p class="block-intro-note">
+                  در این ویدیو می‌بینیم چطور در فضای خود کلاس می‌توانیم از توجه و حافظه فعال دانش‌آموز حمایت کنیم. ویدیو در ۳ زمان <strong>۰۴:۵۱</strong>، <strong>۰۶:۱۱</strong> و <strong>۰۷:۳۱</strong> به‌صورت خودکار متوقف می‌شود تا پرسش میانی را پاسخ دهید.
+                </p>
+
+                <div class="interactive-video-wrapper">
+                  <video id="day3VideoPlayer" controls playsinline preload="metadata" poster="">
+                    <source src="assets/day3-mind-architecture.mp4" type="video/mp4">
+                    مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+                  </video>
+
+                  <!-- مودال سوال وسط ویدیو -->
+                  <div id="day3InVideoQuizOverlay" class="video-quiz-overlay" style="display: none;">
+                    <div class="video-quiz-modal">
+                      <div class="quiz-modal-top">
+                        <span id="day3QuizCheckpointBadge" class="quiz-time-badge">توقف ۱ • ۰۴:۵۱</span>
+                        <span class="quiz-label">پرسش حین تماشا</span>
+                      </div>
+                      <h4 id="day3QuizModalQuestion" class="quiz-modal-question"></h4>
+                      <div id="day3QuizModalOptions" class="options-stack"></div>
+                      <div id="day3QuizModalFeedback" class="inline-feedback" style="display: none;"></div>
+                      <button type="button" id="btnResumeDay3Video" class="btn-resume-video" style="display: none;">ادامه پخش ویدیو ▶</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- نقاط توقف سریع برای تست و مرور -->
+                <div class="quiz-checkpoints-bar">
+                  <span class="checkpoints-title">ایستگاه‌های پرسش وسط ویدیو:</span>
+                  <div class="checkpoint-pills">
+                    <button type="button" class="checkpoint-pill day3-checkpoint-pill" data-day3-checkpoint="0">۰۴:۵۱ • سوال ۱</button>
+                    <button type="button" class="checkpoint-pill day3-checkpoint-pill" data-day3-checkpoint="1">۰۶:۱۱ • سوال ۲</button>
+                    <button type="button" class="checkpoint-pill day3-checkpoint-pill" data-day3-checkpoint="2">۰۷:۳۱ • سوال ۳</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- دو راهکار ساده در کلاس همراه با مثال -->
+            <article class="accordion-card" id="day3BlockStrategies">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <h4>دو راهکار ساده در کلاس همراه با مثال</h4>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-body">
+                <div class="strategies-visual-stack">
+                  <div class="strategy-visual-card">
+                    <img src="assets/strategy-aseman-scan.jpg" alt="کشیدن انگشت تا آخرین حرف کلمه آسمان" class="strategy-img">
+                    <h4>راهکار ۱: کشیدن انگشت تا آخرین حرف کلمه برای جلوگیری از حدس عجولانه</h4>
+                    <p>
+                      <strong>چطور انجام دهیم؟</strong> به جای تذکر «عجله نکن»، از دانش‌آموز بخواهید انگشتش را آرام زیر کلمه حرکت دهد و تا وقتی انگشتش به آخرین حرف نرسیده، کلمه را بلند نگوید. هم‌زمان با آرامش از سایر دانش‌آموزان بخواهید در این چند ثانیه سکوت کنند و کلمه را به جایش نگویند.
+                    </p>
+                    <p class="strategy-example-box">
+                      <strong>مثال در کلاس:</strong> دانش‌آموز با دیدن حرف اول کلمه <strong>«آسمان»</strong> می‌خواهد سریع بگوید «آبی». از او می‌خواهید انگشتش را از <strong>«آ»</strong> آرام تا <strong>«ن»</strong> بکشد و بعد بخواند؛ همین مکث کوتاه جلوی حدس شتاب‌زده را می‌گیرد.
+                    </p>
+                  </div>
+
+                  <div class="strategy-visual-card">
+                    <img src="assets/strategy-ketabkhaneh-chunk.jpg" alt="شکستن کلمه کتاب‌خانه با کارت سفید" class="strategy-img">
+                    <h4>راهکار ۲: شکستن کلمات بلند و دستورهای چندمرحله‌ای به تکه‌های کوتاه</h4>
+                    <p>
+                      <strong>چطور انجام دهیم؟</strong> وقتی دانش‌آموزی صدای اول کلمه بلند را فراموش می‌کند یا وسط دستور چندمرحله‌ای متوقف می‌ماند، بار حافظه فعالش را سبک کنید؛ کلمه بلند را با یک کارت کوچک یا انگشت به دو بخش کوتاه تقسیم کنید و دستورهای کلاسی را هم مرحله‌به‌مرحله بگویید.
+                    </p>
+                    <p class="strategy-example-box">
+                      <strong>مثال در کلاس:</strong> دانش‌آموز روی کلمه <strong>«کتاب‌خانه»</strong> گیر می‌کند و اولش یادش می‌رود. بخش «خانه» را با یک کاغذ کوچک می‌پوشانید تا اول فقط <strong>«کتاب»</strong> را بخواند، سپس کاغذ را کنار می‌زنید تا <strong>«خانه»</strong> را به آن اضافه کند و یکجا بگوید «کتاب‌خانه».
+                    </p>
+                  </div>
+                </div>
+
+                <button type="button" id="btnMarkDay3StrategiesDone" class="btn-secondary-done">راهکارها و مثال‌ها را دیدم ✓</button>
+              </div>
+            </article>
+
+            <!-- نظر و برنامه شما -->
+            <article class="accordion-card" id="day3BlockReflection">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <h4>نظر و برنامه شما</h4>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-body">
+                <p class="block-intro-note">
+                  <strong>به نظر شما کدام یک از راهکارهای بالا برای کلاس شما مناسب است و قابلیت اجرایی دارد؟</strong>
+                </p>
+                <div class="checklist-stack">
+                  <label class="checklist-item">
+                    <input type="checkbox" class="day3-action-check" value="aseman-scan">
+                    <span>کشیدن انگشت تا آخرین حرف کلمه برای جلوگیری از حدس عجولانه</span>
+                  </label>
+                  <label class="checklist-item">
+                    <input type="checkbox" class="day3-action-check" value="ketabkhaneh-chunk">
+                    <span>شکستن کلمات بلند و دستورهای چندمرحله‌ای به تکه‌های کوتاه</span>
+                  </label>
+                  <label class="checklist-item">
+                    <input type="checkbox" class="day3-action-check" value="none">
+                    <span>هیچ‌کدام</span>
+                  </label>
+                </div>
+
+                <div class="teacher-note-box">
+                  <label for="teacherDay3Note" class="teacher-note-label">
+                    اگر در کلاستان دانش‌آموزی دارید که کلمات را از روی حرف اول حدس می‌زند، اول کلمه بلند را فراموش می‌کند یا بعد از چند خط خسته می‌شود، شما مشخصاً چه کارهایی برای او انجام می‌دهید؟
+                  </label>
+                  <textarea id="teacherDay3Note" class="teacher-note-textarea" rows="3" placeholder="تجربه یا برنامه مشخص خودتان را اینجا بنویسید..."></textarea>
+                </div>
+
+                <button type="button" id="btnCompleteDay3" class="btn-primary-course">ثبت و تکمیل</button>
               </div>
             </article>
           </div>

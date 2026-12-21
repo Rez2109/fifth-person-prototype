@@ -4,6 +4,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const STORAGE_KEY = 'reading_course_day1_v2';
   const STORAGE_KEY_DAY2 = 'reading_course_day2_v1';
+  const STORAGE_KEY_DAY3 = 'reading_course_day3_v1';
 
   const defaultState = {
     warmupChoice: null,
@@ -24,8 +25,19 @@ document.addEventListener('DOMContentLoaded', () => {
     completedDate: null
   };
 
+  const defaultDay3State = {
+    recallQ1: null,
+    recallQ2: null,
+    videoQuizzesAnswered: [false, false, false],
+    strategiesDone: false,
+    checklistValues: [],
+    teacherNote: '',
+    completedDate: null
+  };
+
   let state = loadState();
   let day2State = loadDay2State();
+  let day3State = loadDay3State();
 
   function loadState() {
     try {
@@ -45,6 +57,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function loadDay3State() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_DAY3);
+      return saved ? { ...defaultDay3State, ...JSON.parse(saved) } : { ...defaultDay3State };
+    } catch {
+      return { ...defaultDay3State };
+    }
+  }
+
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -56,6 +77,14 @@ document.addEventListener('DOMContentLoaded', () => {
   function saveDay2State() {
     try {
       localStorage.setItem(STORAGE_KEY_DAY2, JSON.stringify(day2State));
+    } catch {
+      // Ignore storage quota issues in restricted browsers
+    }
+  }
+
+  function saveDay3State() {
+    try {
+      localStorage.setItem(STORAGE_KEY_DAY3, JSON.stringify(day3State));
     } catch {
       // Ignore storage quota issues in restricted browsers
     }
@@ -96,46 +125,82 @@ document.addEventListener('DOMContentLoaded', () => {
     return Math.min(100, pct);
   }
 
+  // محاسبه درصد پیشرفت درس سوم: ۱۵٪ یادآوری + ۴۵٪ ویدیو و ۳ سوال + ۲۵٪ راهکارها + ۱۵٪ نظر و برنامه معلم
+  function calculateDay3Percent() {
+    let pct = 0;
+    if (day3State.recallQ1) pct += 7;
+    if (day3State.recallQ2) pct += 8;
+    const answeredCount = day3State.videoQuizzesAnswered.filter(Boolean).length;
+    pct += Math.round((answeredCount / 3) * 45);
+    if (day3State.strategiesDone) pct += 25;
+    if (day3State.checklistValues.length > 0 || day3State.teacherNote.trim().length > 0) pct += 15;
+    return Math.min(100, pct);
+  }
+
   // ------------------------------------------------------------------------
-  // ۱. ناوبری بین صفحه اصلی دوره، روز اول و روز دوم
+  // ۱. ناوبری بین صفحه اصلی دوره، درس اول، درس دوم و درس سوم
   // ------------------------------------------------------------------------
   const courseHub = document.getElementById('readingCourseHub');
   const day1View = document.getElementById('day1LessonView');
   const day2View = document.getElementById('day2LessonView');
+  const day3View = document.getElementById('day3LessonView');
+  const day3VideoEl = document.getElementById('day3VideoPlayer');
   const btnStartDay1 = document.getElementById('btnStartDay1');
   const btnBackToHub = document.getElementById('btnBackToCourseHub');
   const btnBackToHubDay2 = document.getElementById('btnBackToCourseHubDay2');
+  const btnBackToHubDay3 = document.getElementById('btnBackToCourseHubDay3');
   const openDay1Buttons = document.querySelectorAll('[data-open-day="1"]');
   const openDay2Buttons = document.querySelectorAll('[data-open-day="2"]');
+  const openDay3Buttons = document.querySelectorAll('[data-open-day="3"]');
+
+  function pauseAllVideos() {
+    if (typeof videoEl !== 'undefined' && videoEl && !videoEl.paused) videoEl.pause();
+    if (day3VideoEl && !day3VideoEl.paused) day3VideoEl.pause();
+  }
 
   function openDay1() {
     if (courseHub) courseHub.style.display = 'none';
     if (day2View) day2View.style.display = 'none';
+    if (day3View) day3View.style.display = 'none';
     if (day1View) day1View.style.display = 'block';
+    if (day3VideoEl && !day3VideoEl.paused) day3VideoEl.pause();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function openDay2() {
     if (courseHub) courseHub.style.display = 'none';
     if (day1View) day1View.style.display = 'none';
+    if (day3View) day3View.style.display = 'none';
     if (day2View) day2View.style.display = 'block';
-    if (videoEl && !videoEl.paused) videoEl.pause();
+    pauseAllVideos();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openDay3() {
+    if (courseHub) courseHub.style.display = 'none';
+    if (day1View) day1View.style.display = 'none';
+    if (day2View) day2View.style.display = 'none';
+    if (day3View) day3View.style.display = 'block';
+    if (typeof videoEl !== 'undefined' && videoEl && !videoEl.paused) videoEl.pause();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function openHub() {
     if (day1View) day1View.style.display = 'none';
     if (day2View) day2View.style.display = 'none';
+    if (day3View) day3View.style.display = 'none';
     if (courseHub) courseHub.style.display = 'block';
-    if (videoEl && !videoEl.paused) videoEl.pause();
+    pauseAllVideos();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   if (btnStartDay1) btnStartDay1.addEventListener('click', openDay1);
   openDay1Buttons.forEach(btn => btn.addEventListener('click', openDay1));
   openDay2Buttons.forEach(btn => btn.addEventListener('click', openDay2));
+  openDay3Buttons.forEach(btn => btn.addEventListener('click', openDay3));
   if (btnBackToHub) btnBackToHub.addEventListener('click', openHub);
   if (btnBackToHubDay2) btnBackToHubDay2.addEventListener('click', openHub);
+  if (btnBackToHubDay3) btnBackToHubDay3.addEventListener('click', openHub);
 
   // ------------------------------------------------------------------------
   // ۲. تقویم استمرار ۲۰ روزه و فیلترهای دوره
@@ -148,9 +213,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!streakGrid) return;
     const pct1 = calculateDay1Percent();
     const pct2 = calculateDay2Percent();
+    const pct3 = calculateDay3Percent();
     let activeDays = 0;
     if (pct1 >= 80) activeDays += 1;
     if (pct2 >= 80) activeDays += 1;
+    if (pct3 >= 80) activeDays += 1;
     state.activeStreakDays = activeDays;
 
     if (streakBadgePill) {
@@ -497,6 +564,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!isOpen && card.id === 'blockVideo' && videoEl && !videoEl.paused) {
         videoEl.pause();
       }
+      if (!isOpen && card.id === 'day3BlockVideo' && day3VideoEl && !day3VideoEl.paused) {
+        day3VideoEl.pause();
+      }
 
       if (card.hasAttribute('data-accordion')) {
         const idx = Number(card.getAttribute('data-accordion'));
@@ -609,7 +679,248 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ------------------------------------------------------------------------
-  // ۷. همگام‌سازی کامل رابط کاربری روز اول و روز دوم
+  // ۷. منطق تعاملی درس سوم: یادآوری، ویدیوی دوم با ۳ توقف، راهکارها و نظر معلم
+  // ------------------------------------------------------------------------
+  const day3Q1Buttons = document.querySelectorAll('#day3RecallQ1Options .option-btn');
+  const day3Q1Feedback = document.getElementById('day3RecallQ1Feedback');
+  const day3Q2Buttons = document.querySelectorAll('#day3RecallQ2Options .option-btn');
+  const day3Q2Feedback = document.getElementById('day3RecallQ2Feedback');
+
+  function renderDay3Recall() {
+    day3Q1Buttons.forEach(btn => {
+      const val = btn.getAttribute('data-day3-q1');
+      btn.classList.toggle('selected', val === day3State.recallQ1);
+      btn.classList.remove('is-correct', 'is-wrong');
+      if (val === day3State.recallQ1) {
+        btn.classList.add(val === 'correct' ? 'is-correct' : 'is-wrong');
+      }
+    });
+    if (day3State.recallQ1 && day3Q1Feedback) {
+      day3Q1Feedback.style.display = 'block';
+      day3Q1Feedback.textContent = 'دقیقاً. در خط فارسی به‌خاطر نقطه‌ها و کلمات هم‌آغاز، هدایت دقیق نگاه و صبر تا حرف آخر نقش کلیدی دارد.';
+    }
+
+    day3Q2Buttons.forEach(btn => {
+      const val = btn.getAttribute('data-day3-q2');
+      btn.classList.toggle('selected', val === day3State.recallQ2);
+      btn.classList.remove('is-correct', 'is-wrong');
+      if (val === day3State.recallQ2) {
+        btn.classList.add(val === 'correct' ? 'is-correct' : 'is-wrong');
+      }
+    });
+    if (day3State.recallQ2 && day3Q2Feedback) {
+      day3Q2Feedback.style.display = 'block';
+      day3Q2Feedback.textContent = 'کاملاً درست است. حالا در ویدیوی پایین می‌بینیم چطور در فضای خود کلاس می‌توانیم از این دو بخش حمایت کنیم.';
+    }
+  }
+
+  day3Q1Buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      day3State.recallQ1 = btn.getAttribute('data-day3-q1');
+      saveDay3State();
+      renderDay3Recall();
+      refreshAllUI();
+    });
+  });
+
+  day3Q2Buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      day3State.recallQ2 = btn.getAttribute('data-day3-q2');
+      saveDay3State();
+      renderDay3Recall();
+      refreshAllUI();
+    });
+  });
+
+  // پلیر ویدیوی دوم با ۳ توقف خودکار
+  const day3QuizOverlay = document.getElementById('day3InVideoQuizOverlay');
+  const day3QuizBadge = document.getElementById('day3QuizCheckpointBadge');
+  const day3QuizQuestionEl = document.getElementById('day3QuizModalQuestion');
+  const day3QuizOptionsEl = document.getElementById('day3QuizModalOptions');
+  const day3QuizFeedbackEl = document.getElementById('day3QuizModalFeedback');
+  const btnResumeDay3Video = document.getElementById('btnResumeDay3Video');
+  const day3CheckpointPills = document.querySelectorAll('.day3-checkpoint-pill');
+
+  const DAY3_IN_VIDEO_QUIZZES = [
+    {
+      timeSec: 291,
+      timeLabel: '۰۴:۵۱',
+      question: 'دانش‌آموزی دو خط اول را خوب می‌خواند اما از خط سوم خسته می‌شود و کلمات را جا می‌اندازد؛ دانش‌آموز دیگری هم با دیدن حرف «آ» سریع به‌جای «آسمان» می‌گوید «آبی». هر کدام در چه بخشی به حمایت نیاز دارند؟',
+      options: [
+        'نفر اول در حفظ انرژی تمرکز در طول متن، و نفر دوم در صبر کردن و کامل دیدن کلمه پیش از خواندن',
+        'هر دو نفر فقط به تذکر بیشتر برای سریع‌تر خواندن نیاز دارند.',
+        'هر دو نفر باید از ابتدا الفبا را دوباره تمرین کنند.'
+      ],
+      correctIndex: 0,
+      feedback: 'دقیقاً. توجه فقط یک کلید روشن و خاموش نیست؛ هر دانش‌آموز ممکن است در یک بخش مشخص آن به کمک نیاز داشته باشد.'
+    },
+    {
+      timeSec: 371,
+      timeLabel: '۰۶:۱۱',
+      question: 'دانش‌آموزی تک‌تک صداهای یک کلمه پنج‌حرفی را بلد است، اما وقتی به صدای آخر می‌رسد، اول کلمه را فراموش می‌کند. دلیل اصلی چیست؟',
+      options: [
+        'حافظه بلندمدت او حروف را به‌کلی پاک کرده است.',
+        'فضای موقت ذهن او که صداها را چند ثانیه کنار هم نگه می‌دارد، زود پر شده و صداهای اولی را از دست داده است.',
+        'او با صدای بلند خواندن را دوست ندارد.'
+      ],
+      correctIndex: 1,
+      feedback: 'درست است. حافظه فعال ظرفیت محدودی دارد و هرچه کلمه طولانی‌تر شود، سبک کردن بار آن کمک بزرگ‌تری به دانش‌آموز می‌کند.'
+    },
+    {
+      timeSec: 451,
+      timeLabel: '۰۷:۳۱',
+      question: 'پژوهش‌ها نشان می‌دهند بسیاری از بازی‌های کامپیوتری تقویت تمرکز که جدا از کتاب و حروف هستند، به‌تنهایی باعث بهتر شدن روخوانی نمی‌شوند. بهترین مسیر کدام است؟',
+      options: [
+        'افزایش ساعت بازی‌های کامپیوتری در خانه',
+        'تمرین تمرکز و حافظه دقیقاً در دل حروف، بخش‌ها و متن واقعی کتاب درسی',
+        'متوقف کردن تمرین‌های خواندن تا زمان بهتر شدن تمرکز'
+      ],
+      correctIndex: 1,
+      feedback: 'آفرین. تمرین شناختی زمانی به خواندن منتقل می‌شود که در بافت واقعی کلمات و متن کلاس انجام شود.'
+    }
+  ];
+
+  let activeDay3QuizIndex = null;
+  let lastDay3TriggeredTime = -1;
+
+  function openDay3QuizAt(index) {
+    const q = DAY3_IN_VIDEO_QUIZZES[index];
+    if (!q || !day3QuizOverlay) return;
+    activeDay3QuizIndex = index;
+
+    if (day3VideoEl && !day3VideoEl.paused) {
+      day3VideoEl.pause();
+    }
+
+    day3QuizBadge.textContent = `توقف ${toFarsi(index + 1)} • ${q.timeLabel}`;
+    day3QuizQuestionEl.textContent = q.question;
+    day3QuizFeedbackEl.style.display = 'none';
+    btnResumeDay3Video.style.display = day3State.videoQuizzesAnswered[index] ? 'inline-flex' : 'none';
+
+    day3QuizOptionsEl.innerHTML = '';
+    q.options.forEach((optText, optIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-btn';
+      btn.textContent = optText;
+      btn.addEventListener('click', () => {
+        day3QuizOptionsEl.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected', 'is-correct', 'is-wrong'));
+        btn.classList.add('selected');
+        if (optIdx === q.correctIndex) {
+          btn.classList.add('is-correct');
+          day3QuizFeedbackEl.textContent = q.feedback;
+        } else {
+          btn.classList.add('is-wrong');
+          day3QuizFeedbackEl.textContent = `پاسخ دقیق‌تر گزینه ${toFarsi(q.correctIndex + 1)} است: ${q.feedback}`;
+        }
+        day3QuizFeedbackEl.style.display = 'block';
+        btnResumeDay3Video.style.display = 'inline-flex';
+        day3State.videoQuizzesAnswered[index] = true;
+        saveDay3State();
+        refreshAllUI();
+      });
+      day3QuizOptionsEl.appendChild(btn);
+    });
+
+    day3QuizOverlay.style.display = 'flex';
+  }
+
+  if (day3VideoEl) {
+    day3VideoEl.addEventListener('timeupdate', () => {
+      const current = Math.floor(day3VideoEl.currentTime);
+      if (current === lastDay3TriggeredTime) return;
+
+      DAY3_IN_VIDEO_QUIZZES.forEach((q, idx) => {
+        if (current === q.timeSec && !day3State.videoQuizzesAnswered[idx] && activeDay3QuizIndex !== idx) {
+          lastDay3TriggeredTime = current;
+          openDay3QuizAt(idx);
+        }
+      });
+    });
+  }
+
+  if (btnResumeDay3Video) {
+    btnResumeDay3Video.addEventListener('click', () => {
+      if (day3QuizOverlay) day3QuizOverlay.style.display = 'none';
+      activeDay3QuizIndex = null;
+      if (day3VideoEl) {
+        day3VideoEl.play().catch(() => {});
+      }
+    });
+  }
+
+  day3CheckpointPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      const idx = Number(pill.getAttribute('data-day3-checkpoint'));
+      const q = DAY3_IN_VIDEO_QUIZZES[idx];
+      if (day3VideoEl && q) {
+        day3VideoEl.currentTime = q.timeSec;
+      }
+      openDay3QuizAt(idx);
+    });
+  });
+
+  // راهکارها و نظر معلم در درس سوم
+  const btnMarkDay3Strategies = document.getElementById('btnMarkDay3StrategiesDone');
+  if (btnMarkDay3Strategies) {
+    btnMarkDay3Strategies.addEventListener('click', () => {
+      day3State.strategiesDone = !day3State.strategiesDone;
+      saveDay3State();
+      refreshAllUI();
+      if (day3State.strategiesDone) showCourseToast('مطالعه راهکارها با موفقیت ثبت شد.');
+    });
+  }
+
+  const day3ActionInputs = document.querySelectorAll('.day3-action-check');
+  day3ActionInputs.forEach(input => {
+    input.checked = day3State.checklistValues.includes(input.value);
+    input.addEventListener('change', () => {
+      if (input.value === 'none' && input.checked) {
+        day3ActionInputs.forEach(other => {
+          if (other.value !== 'none') other.checked = false;
+        });
+      } else if (input.value !== 'none' && input.checked) {
+        day3ActionInputs.forEach(other => {
+          if (other.value === 'none') other.checked = false;
+        });
+      }
+      day3State.checklistValues = Array.from(day3ActionInputs).filter(i => i.checked).map(i => i.value);
+      saveDay3State();
+      refreshAllUI();
+    });
+  });
+
+  const teacherDay3NoteInput = document.getElementById('teacherDay3Note');
+  if (teacherDay3NoteInput) {
+    teacherDay3NoteInput.value = day3State.teacherNote || '';
+    teacherDay3NoteInput.addEventListener('input', () => {
+      day3State.teacherNote = teacherDay3NoteInput.value;
+      saveDay3State();
+      refreshAllUI();
+    });
+  }
+
+  const btnCompleteDay3 = document.getElementById('btnCompleteDay3');
+  if (btnCompleteDay3) {
+    btnCompleteDay3.addEventListener('click', () => {
+      if (day3State.checklistValues.length === 0 && day3State.teacherNote.trim().length === 0) {
+        showCourseToast('لطفاً یک گزینه را انتخاب کنید یا برنامه خودتان را بنویسید.');
+        return;
+      }
+      const pct3 = calculateDay3Percent();
+      if (pct3 >= 80) {
+        day3State.completedDate = new Date().toISOString().slice(0, 10);
+        saveDay3State();
+      }
+      refreshAllUI();
+      showCourseToast(pct3 === 100
+        ? 'این درس با ۱۰۰٪ پیشرفت تکمیل و در استمرار شما ثبت شد!'
+        : `پیشرفت شما ${toFarsi(pct3)}٪ ذخیره شد. برای ۱۰۰٪، بخش‌های باقی‌مانده را تکمیل کنید.`);
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // ۸. همگام‌سازی کامل رابط کاربری درس اول، دوم و سوم
   // ------------------------------------------------------------------------
   function refreshAllUI() {
     const pct = calculateDay1Percent();
@@ -684,8 +995,42 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+    // همگام‌سازی درس سوم
+    const pct3 = calculateDay3Percent();
+    const day3Card = document.querySelector('.day-card[data-day="3"]');
+    const day3StatusPill = document.getElementById('day3StatusPill');
+    const day3ProgressFill = document.getElementById('day3ProgressFill');
+    const day3ConsistencyText = document.getElementById('day3ConsistencyText');
+    const day3LessonProgressChip = document.getElementById('day3LessonProgressChip');
+    const day3HeaderProgressFill = document.getElementById('day3HeaderProgressFill');
+
+    if (day3Card) {
+      day3Card.setAttribute('data-completion', String(pct3));
+      day3Card.setAttribute('data-consistency', pct3 >= 80 ? 'on_time' : 'needs_attention');
+    }
+    if (day3StatusPill) {
+      day3StatusPill.textContent = `${toFarsi(pct3)}٪ تکمیل`;
+      day3StatusPill.className = `day-status-pill ${pct3 === 100 ? 'status-done' : 'status-pending'}`;
+    }
+    if (day3ProgressFill) day3ProgressFill.style.width = `${pct3}%`;
+    if (day3HeaderProgressFill) day3HeaderProgressFill.style.width = `${pct3}%`;
+    if (day3LessonProgressChip) day3LessonProgressChip.textContent = `${toFarsi(pct3)}٪ تکمیل`;
+    if (day3ConsistencyText) {
+      day3ConsistencyText.textContent = pct3 >= 80 ? 'انجام‌شده در برنامه روزانه ✓' : 'در انتظار تکمیل';
+    }
+
+    day3CheckpointPills.forEach((pill, idx) => {
+      pill.classList.toggle('is-answered', Boolean(day3State.videoQuizzesAnswered[idx]));
+    });
+
+    if (btnMarkDay3Strategies) {
+      btnMarkDay3Strategies.classList.toggle('is-done', day3State.strategiesDone);
+      btnMarkDay3Strategies.textContent = day3State.strategiesDone ? '✓ راهکارها ثبت شد' : 'راهکارها و مثال‌ها را دیدم ✓';
+    }
+
     renderWarmup();
     renderDay2Warmup();
+    renderDay3Recall();
     renderStreakCalendar();
     applyCourseFilters();
   }
