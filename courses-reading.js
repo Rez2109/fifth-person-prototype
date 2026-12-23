@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const STORAGE_KEY = 'reading_course_day1_v2';
   const STORAGE_KEY_DAY2 = 'reading_course_day2_v1';
   const STORAGE_KEY_DAY3 = 'reading_course_day3_v1';
+  const STORAGE_KEY_DAY4 = 'reading_course_day4_v1';
 
   const defaultState = {
     warmupChoice: null,
@@ -35,9 +36,21 @@ document.addEventListener('DOMContentLoaded', () => {
     completedDate: null
   };
 
+  const defaultDay4State = {
+    recallQ1: null,
+    recallQ2: null,
+    videoQuizzesAnswered: [false, false],
+    scienceOpened: false,
+    strategiesDone: false,
+    checklistValues: [],
+    teacherNote: '',
+    completedDate: null
+  };
+
   let state = loadState();
   let day2State = loadDay2State();
   let day3State = loadDay3State();
+  let day4State = loadDay4State();
 
   function loadState() {
     try {
@@ -66,6 +79,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function loadDay4State() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_DAY4);
+      return saved ? { ...defaultDay4State, ...JSON.parse(saved) } : { ...defaultDay4State };
+    } catch {
+      return { ...defaultDay4State };
+    }
+  }
+
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -85,6 +107,14 @@ document.addEventListener('DOMContentLoaded', () => {
   function saveDay3State() {
     try {
       localStorage.setItem(STORAGE_KEY_DAY3, JSON.stringify(day3State));
+    } catch {
+      // Ignore storage quota issues in restricted browsers
+    }
+  }
+
+  function saveDay4State() {
+    try {
+      localStorage.setItem(STORAGE_KEY_DAY4, JSON.stringify(day4State));
     } catch {
       // Ignore storage quota issues in restricted browsers
     }
@@ -137,33 +167,53 @@ document.addEventListener('DOMContentLoaded', () => {
     return Math.min(100, pct);
   }
 
+  // محاسبه درصد پیشرفت درس چهارم: ۱۵٪ یادآوری + ۳۵٪ ویدیو و ۲ سوال + ۱۵٪ پشت صحنه علمی + ۲۰٪ راهکارها + ۱۵٪ نظر معلم
+  function calculateDay4Percent() {
+    let pct = 0;
+    if (day4State.recallQ1) pct += 7;
+    if (day4State.recallQ2) pct += 8;
+    const answeredCount = day4State.videoQuizzesAnswered.filter(Boolean).length;
+    pct += Math.round((answeredCount / 2) * 35);
+    if (day4State.scienceOpened) pct += 15;
+    if (day4State.strategiesDone) pct += 20;
+    if (day4State.checklistValues.length > 0 || day4State.teacherNote.trim().length > 0) pct += 15;
+    return Math.min(100, pct);
+  }
+
   // ------------------------------------------------------------------------
-  // ۱. ناوبری بین صفحه اصلی دوره، درس اول، درس دوم و درس سوم
+  // ۱. ناوبری بین صفحه اصلی دوره و چهار درس
   // ------------------------------------------------------------------------
   const courseHub = document.getElementById('readingCourseHub');
   const day1View = document.getElementById('day1LessonView');
   const day2View = document.getElementById('day2LessonView');
   const day3View = document.getElementById('day3LessonView');
+  const day4View = document.getElementById('day4LessonView');
   const day3VideoEl = document.getElementById('day3VideoPlayer');
+  const day4VideoEl = document.getElementById('day4VideoPlayer');
   const btnStartDay1 = document.getElementById('btnStartDay1');
   const btnBackToHub = document.getElementById('btnBackToCourseHub');
   const btnBackToHubDay2 = document.getElementById('btnBackToCourseHubDay2');
   const btnBackToHubDay3 = document.getElementById('btnBackToCourseHubDay3');
+  const btnBackToHubDay4 = document.getElementById('btnBackToCourseHubDay4');
   const openDay1Buttons = document.querySelectorAll('[data-open-day="1"]');
   const openDay2Buttons = document.querySelectorAll('[data-open-day="2"]');
   const openDay3Buttons = document.querySelectorAll('[data-open-day="3"]');
+  const openDay4Buttons = document.querySelectorAll('[data-open-day="4"]');
 
   function pauseAllVideos() {
     if (typeof videoEl !== 'undefined' && videoEl && !videoEl.paused) videoEl.pause();
     if (day3VideoEl && !day3VideoEl.paused) day3VideoEl.pause();
+    if (day4VideoEl && !day4VideoEl.paused) day4VideoEl.pause();
   }
 
   function openDay1() {
     if (courseHub) courseHub.style.display = 'none';
     if (day2View) day2View.style.display = 'none';
     if (day3View) day3View.style.display = 'none';
+    if (day4View) day4View.style.display = 'none';
     if (day1View) day1View.style.display = 'block';
     if (day3VideoEl && !day3VideoEl.paused) day3VideoEl.pause();
+    if (day4VideoEl && !day4VideoEl.paused) day4VideoEl.pause();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -171,6 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (courseHub) courseHub.style.display = 'none';
     if (day1View) day1View.style.display = 'none';
     if (day3View) day3View.style.display = 'none';
+    if (day4View) day4View.style.display = 'none';
     if (day2View) day2View.style.display = 'block';
     pauseAllVideos();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -180,8 +231,21 @@ document.addEventListener('DOMContentLoaded', () => {
     if (courseHub) courseHub.style.display = 'none';
     if (day1View) day1View.style.display = 'none';
     if (day2View) day2View.style.display = 'none';
+    if (day4View) day4View.style.display = 'none';
     if (day3View) day3View.style.display = 'block';
     if (typeof videoEl !== 'undefined' && videoEl && !videoEl.paused) videoEl.pause();
+    if (day4VideoEl && !day4VideoEl.paused) day4VideoEl.pause();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openDay4() {
+    if (courseHub) courseHub.style.display = 'none';
+    if (day1View) day1View.style.display = 'none';
+    if (day2View) day2View.style.display = 'none';
+    if (day3View) day3View.style.display = 'none';
+    if (day4View) day4View.style.display = 'block';
+    if (typeof videoEl !== 'undefined' && videoEl && !videoEl.paused) videoEl.pause();
+    if (day3VideoEl && !day3VideoEl.paused) day3VideoEl.pause();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -189,6 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (day1View) day1View.style.display = 'none';
     if (day2View) day2View.style.display = 'none';
     if (day3View) day3View.style.display = 'none';
+    if (day4View) day4View.style.display = 'none';
     if (courseHub) courseHub.style.display = 'block';
     pauseAllVideos();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -198,9 +263,11 @@ document.addEventListener('DOMContentLoaded', () => {
   openDay1Buttons.forEach(btn => btn.addEventListener('click', openDay1));
   openDay2Buttons.forEach(btn => btn.addEventListener('click', openDay2));
   openDay3Buttons.forEach(btn => btn.addEventListener('click', openDay3));
+  openDay4Buttons.forEach(btn => btn.addEventListener('click', openDay4));
   if (btnBackToHub) btnBackToHub.addEventListener('click', openHub);
   if (btnBackToHubDay2) btnBackToHubDay2.addEventListener('click', openHub);
   if (btnBackToHubDay3) btnBackToHubDay3.addEventListener('click', openHub);
+  if (btnBackToHubDay4) btnBackToHubDay4.addEventListener('click', openHub);
 
   // ------------------------------------------------------------------------
   // ۲. تقویم استمرار ۲۰ روزه و فیلترهای دوره
@@ -214,10 +281,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const pct1 = calculateDay1Percent();
     const pct2 = calculateDay2Percent();
     const pct3 = calculateDay3Percent();
+    const pct4 = calculateDay4Percent();
     let activeDays = 0;
     if (pct1 >= 80) activeDays += 1;
     if (pct2 >= 80) activeDays += 1;
     if (pct3 >= 80) activeDays += 1;
+    if (pct4 >= 80) activeDays += 1;
     state.activeStreakDays = activeDays;
 
     if (streakBadgePill) {
@@ -567,6 +636,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!isOpen && card.id === 'day3BlockVideo' && day3VideoEl && !day3VideoEl.paused) {
         day3VideoEl.pause();
       }
+      if (!isOpen && card.id === 'day4BlockVideo' && day4VideoEl && !day4VideoEl.paused) {
+        day4VideoEl.pause();
+      }
 
       if (card.hasAttribute('data-accordion')) {
         const idx = Number(card.getAttribute('data-accordion'));
@@ -575,6 +647,12 @@ document.addEventListener('DOMContentLoaded', () => {
           saveDay2State();
           refreshAllUI();
         }
+      }
+
+      if (card.hasAttribute('data-day4-science') && isOpen && !day4State.scienceOpened) {
+        day4State.scienceOpened = true;
+        saveDay4State();
+        refreshAllUI();
       }
     });
   });
@@ -920,7 +998,237 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ------------------------------------------------------------------------
-  // ۸. همگام‌سازی کامل رابط کاربری درس اول، دوم و سوم
+  // ۸. منطق تعاملی درس چهارم: یادآوری، ویدیوی سوم با ۲ توقف، پشت صحنه علمی، راهکارها و نظر معلم
+  // ------------------------------------------------------------------------
+  const day4Q1Buttons = document.querySelectorAll('#day4RecallQ1Options .option-btn');
+  const day4Q1Feedback = document.getElementById('day4RecallQ1Feedback');
+  const day4Q2Buttons = document.querySelectorAll('#day4RecallQ2Options .option-btn');
+  const day4Q2Feedback = document.getElementById('day4RecallQ2Feedback');
+  const day4ScienceCard = document.querySelector('#day4LessonView .accordion-card[data-day4-science="1"]');
+
+  function renderDay4Recall() {
+    day4Q1Buttons.forEach(btn => {
+      const val = btn.getAttribute('data-day4-q1');
+      btn.classList.toggle('selected', val === day4State.recallQ1);
+      btn.classList.remove('is-correct', 'is-wrong');
+      if (val === day4State.recallQ1) {
+        btn.classList.add(val === 'correct' ? 'is-correct' : 'is-wrong');
+      }
+    });
+    if (day4State.recallQ1 && day4Q1Feedback) {
+      day4Q1Feedback.style.display = 'block';
+      day4Q1Feedback.textContent = 'دقیقاً. تمرین زمانی به مهارت خواندن کمک می‌کند که در دل خود کلمات و متن واقعی کلاس انجام شود.';
+    }
+
+    day4Q2Buttons.forEach(btn => {
+      const val = btn.getAttribute('data-day4-q2');
+      btn.classList.toggle('selected', val === day4State.recallQ2);
+      btn.classList.remove('is-correct', 'is-wrong');
+      if (val === day4State.recallQ2) {
+        btn.classList.add(val === 'correct' ? 'is-correct' : 'is-wrong');
+      }
+    });
+    if (day4State.recallQ2 && day4Q2Feedback) {
+      day4Q2Feedback.style.display = 'block';
+      day4Q2Feedback.textContent = 'کاملاً درست است. سبک کردن بار حافظه فعال به دانش‌آموز فرصت می‌دهد با آرامش کلمه را کامل کند.';
+    }
+  }
+
+  day4Q1Buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      day4State.recallQ1 = btn.getAttribute('data-day4-q1');
+      saveDay4State();
+      renderDay4Recall();
+      refreshAllUI();
+    });
+  });
+
+  day4Q2Buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      day4State.recallQ2 = btn.getAttribute('data-day4-q2');
+      saveDay4State();
+      renderDay4Recall();
+      refreshAllUI();
+    });
+  });
+
+  // پلیر ویدیوی سوم با ۲ توقف خودکار
+  const day4QuizOverlay = document.getElementById('day4InVideoQuizOverlay');
+  const day4QuizBadge = document.getElementById('day4QuizCheckpointBadge');
+  const day4QuizQuestionEl = document.getElementById('day4QuizModalQuestion');
+  const day4QuizOptionsEl = document.getElementById('day4QuizModalOptions');
+  const day4QuizFeedbackEl = document.getElementById('day4QuizModalFeedback');
+  const btnResumeDay4Video = document.getElementById('btnResumeDay4Video');
+  const day4CheckpointPills = document.querySelectorAll('.day4-checkpoint-pill');
+
+  const DAY4_IN_VIDEO_QUIZZES = [
+    {
+      timeSec: 125,
+      timeLabel: '۰۲:۰۵',
+      question: 'وقتی دانش‌آموزی موقع بلندخوانی جلوی کلاس نگران قضاوت شدن یا خنده هم‌کلاسی‌هاست، چرا حتی کلماتی را که قبلاً بلد بوده اشتباه می‌خواند؟',
+      options: [
+        'چون در آن لحظه عمداً نمی‌خواهد همکاری کند.',
+        'چون ترس و نگرانی ذهن او را در حالت دفاعی قفل می‌کند و انرژی لازم برای تمرکز و خواندن را می‌گیرد.',
+        'چون خواندن با صدای بلند ربطی به احساس امنیت در کلاس ندارد.'
+      ],
+      correctIndex: 1,
+      feedback: 'دقیقاً. در فضای پراضطراب، بخش اصلی انرژی ذهن صرف محافظت از خود می‌شود و دیگر توانی برای خواندن باقی نمی‌ماند.'
+    },
+    {
+      timeSec: 281,
+      timeLabel: '۰۴:۴۱',
+      question: 'دانش‌آموزی هنگام خواندن یک جمله سخت مکث می‌کند و در یک کلمه اشتباه دارد، اما تا آخر جمله ادامه می‌دهد. کدام واکنش معلم هم امنیت روانی می‌سازد و هم انگیزه او را حفظ می‌کند؟',
+      options: [
+        'مقایسه سریع با هم‌کلاسی که همان خط را بدون مکث خوانده است.',
+        'توجه دادن به تلاشش و گفتن اینکه اشتباه بخشی طبیعی از یادگیری است، سپس همراهی آرام روی همان یک کلمه',
+        'قطع کردن نوبتش برای اینکه وقت کلاس گرفته نشود.'
+      ],
+      correctIndex: 1,
+      feedback: 'آفرین. بازخوردی که روی تلاش و مسیر یادگیری تکیه می‌کند، به دانش‌آموز جرئت می‌دهد دوباره امتحان کند.'
+    }
+  ];
+
+  let activeDay4QuizIndex = null;
+  let lastDay4TriggeredTime = -1;
+
+  function openDay4QuizAt(index) {
+    const q = DAY4_IN_VIDEO_QUIZZES[index];
+    if (!q || !day4QuizOverlay) return;
+    activeDay4QuizIndex = index;
+
+    if (day4VideoEl && !day4VideoEl.paused) {
+      day4VideoEl.pause();
+    }
+
+    day4QuizBadge.textContent = `توقف ${toFarsi(index + 1)} • ${q.timeLabel}`;
+    day4QuizQuestionEl.textContent = q.question;
+    day4QuizFeedbackEl.style.display = 'none';
+    btnResumeDay4Video.style.display = day4State.videoQuizzesAnswered[index] ? 'inline-flex' : 'none';
+
+    day4QuizOptionsEl.innerHTML = '';
+    q.options.forEach((optText, optIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-btn';
+      btn.textContent = optText;
+      btn.addEventListener('click', () => {
+        day4QuizOptionsEl.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected', 'is-correct', 'is-wrong'));
+        btn.classList.add('selected');
+        if (optIdx === q.correctIndex) {
+          btn.classList.add('is-correct');
+          day4QuizFeedbackEl.textContent = q.feedback;
+        } else {
+          btn.classList.add('is-wrong');
+          day4QuizFeedbackEl.textContent = `پاسخ دقیق‌تر گزینه ${toFarsi(q.correctIndex + 1)} است: ${q.feedback}`;
+        }
+        day4QuizFeedbackEl.style.display = 'block';
+        btnResumeDay4Video.style.display = 'inline-flex';
+        day4State.videoQuizzesAnswered[index] = true;
+        saveDay4State();
+        refreshAllUI();
+      });
+      day4QuizOptionsEl.appendChild(btn);
+    });
+
+    day4QuizOverlay.style.display = 'flex';
+  }
+
+  if (day4VideoEl) {
+    day4VideoEl.addEventListener('timeupdate', () => {
+      const current = Math.floor(day4VideoEl.currentTime);
+      if (current === lastDay4TriggeredTime) return;
+
+      DAY4_IN_VIDEO_QUIZZES.forEach((q, idx) => {
+        if (current === q.timeSec && !day4State.videoQuizzesAnswered[idx] && activeDay4QuizIndex !== idx) {
+          lastDay4TriggeredTime = current;
+          openDay4QuizAt(idx);
+        }
+      });
+    });
+  }
+
+  if (btnResumeDay4Video) {
+    btnResumeDay4Video.addEventListener('click', () => {
+      if (day4QuizOverlay) day4QuizOverlay.style.display = 'none';
+      activeDay4QuizIndex = null;
+      if (day4VideoEl) {
+        day4VideoEl.play().catch(() => {});
+      }
+    });
+  }
+
+  day4CheckpointPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      const idx = Number(pill.getAttribute('data-day4-checkpoint'));
+      const q = DAY4_IN_VIDEO_QUIZZES[idx];
+      if (day4VideoEl && q) {
+        day4VideoEl.currentTime = q.timeSec;
+      }
+      openDay4QuizAt(idx);
+    });
+  });
+
+  // راهکارها و نظر معلم در درس چهارم
+  const btnMarkDay4Strategies = document.getElementById('btnMarkDay4StrategiesDone');
+  if (btnMarkDay4Strategies) {
+    btnMarkDay4Strategies.addEventListener('click', () => {
+      day4State.strategiesDone = !day4State.strategiesDone;
+      saveDay4State();
+      refreshAllUI();
+      if (day4State.strategiesDone) showCourseToast('مطالعه راهکارها با موفقیت ثبت شد.');
+    });
+  }
+
+  const day4ActionInputs = document.querySelectorAll('.day4-action-check');
+  day4ActionInputs.forEach(input => {
+    input.checked = day4State.checklistValues.includes(input.value);
+    input.addEventListener('change', () => {
+      if (input.value === 'none' && input.checked) {
+        day4ActionInputs.forEach(other => {
+          if (other.value !== 'none') other.checked = false;
+        });
+      } else if (input.value !== 'none' && input.checked) {
+        day4ActionInputs.forEach(other => {
+          if (other.value === 'none') other.checked = false;
+        });
+      }
+      day4State.checklistValues = Array.from(day4ActionInputs).filter(i => i.checked).map(i => i.value);
+      saveDay4State();
+      refreshAllUI();
+    });
+  });
+
+  const teacherDay4NoteInput = document.getElementById('teacherDay4Note');
+  if (teacherDay4NoteInput) {
+    teacherDay4NoteInput.value = day4State.teacherNote || '';
+    teacherDay4NoteInput.addEventListener('input', () => {
+      day4State.teacherNote = teacherDay4NoteInput.value;
+      saveDay4State();
+      refreshAllUI();
+    });
+  }
+
+  const btnCompleteDay4 = document.getElementById('btnCompleteDay4');
+  if (btnCompleteDay4) {
+    btnCompleteDay4.addEventListener('click', () => {
+      if (day4State.checklistValues.length === 0 && day4State.teacherNote.trim().length === 0) {
+        showCourseToast('لطفاً یک گزینه را انتخاب کنید یا برنامه خودتان را بنویسید.');
+        return;
+      }
+      const pct4 = calculateDay4Percent();
+      if (pct4 >= 80) {
+        day4State.completedDate = new Date().toISOString().slice(0, 10);
+        saveDay4State();
+      }
+      refreshAllUI();
+      showCourseToast(pct4 === 100
+        ? 'این درس با ۱۰۰٪ پیشرفت تکمیل و در استمرار شما ثبت شد!'
+        : `پیشرفت شما ${toFarsi(pct4)}٪ ذخیره شد. برای ۱۰۰٪، بخش‌های باقی‌مانده را تکمیل کنید.`);
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // ۹. همگام‌سازی کامل رابط کاربری هر چهار درس
   // ------------------------------------------------------------------------
   function refreshAllUI() {
     const pct = calculateDay1Percent();
@@ -1028,9 +1336,47 @@ document.addEventListener('DOMContentLoaded', () => {
       btnMarkDay3Strategies.textContent = day3State.strategiesDone ? '✓ راهکارها ثبت شد' : 'راهکارها و مثال‌ها را دیدم ✓';
     }
 
+    // همگام‌سازی درس چهارم
+    const pct4 = calculateDay4Percent();
+    const day4Card = document.querySelector('.day-card[data-day="4"]');
+    const day4StatusPill = document.getElementById('day4StatusPill');
+    const day4ProgressFill = document.getElementById('day4ProgressFill');
+    const day4ConsistencyText = document.getElementById('day4ConsistencyText');
+    const day4LessonProgressChip = document.getElementById('day4LessonProgressChip');
+    const day4HeaderProgressFill = document.getElementById('day4HeaderProgressFill');
+
+    if (day4Card) {
+      day4Card.setAttribute('data-completion', String(pct4));
+      day4Card.setAttribute('data-consistency', pct4 >= 80 ? 'on_time' : 'needs_attention');
+    }
+    if (day4StatusPill) {
+      day4StatusPill.textContent = `${toFarsi(pct4)}٪ تکمیل`;
+      day4StatusPill.className = `day-status-pill ${pct4 === 100 ? 'status-done' : 'status-pending'}`;
+    }
+    if (day4ProgressFill) day4ProgressFill.style.width = `${pct4}%`;
+    if (day4HeaderProgressFill) day4HeaderProgressFill.style.width = `${pct4}%`;
+    if (day4LessonProgressChip) day4LessonProgressChip.textContent = `${toFarsi(pct4)}٪ تکمیل`;
+    if (day4ConsistencyText) {
+      day4ConsistencyText.textContent = pct4 >= 80 ? 'انجام‌شده در برنامه روزانه ✓' : 'در انتظار تکمیل';
+    }
+
+    if (day4ScienceCard) {
+      day4ScienceCard.classList.toggle('is-read', Boolean(day4State.scienceOpened));
+    }
+
+    day4CheckpointPills.forEach((pill, idx) => {
+      pill.classList.toggle('is-answered', Boolean(day4State.videoQuizzesAnswered[idx]));
+    });
+
+    if (btnMarkDay4Strategies) {
+      btnMarkDay4Strategies.classList.toggle('is-done', day4State.strategiesDone);
+      btnMarkDay4Strategies.textContent = day4State.strategiesDone ? '✓ راهکارها ثبت شد' : 'راهکارها و مثال‌ها را دیدم ✓';
+    }
+
     renderWarmup();
     renderDay2Warmup();
     renderDay3Recall();
+    renderDay4Recall();
     renderStreakCalendar();
     applyCourseFilters();
   }

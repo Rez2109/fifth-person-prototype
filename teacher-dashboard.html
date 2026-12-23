@@ -275,13 +275,17 @@
               </div>
             </article>
 
-            <article class="day-card is-locked" data-day="4" data-completion="0" data-consistency="needs_attention">
+            <article class="day-card" data-day="4" data-completion="0" data-consistency="needs_attention">
               <div class="day-card-top">
                 <h4>امنیت روانی در کلاس</h4>
-                <span class="day-status-pill status-locked">به‌زودی</span>
+                <span id="day4StatusPill" class="day-status-pill status-pending">۰٪ تکمیل</span>
               </div>
               <div class="progress-track">
-                <div class="progress-fill" style="width: 0%;"></div>
+                <div id="day4ProgressFill" class="progress-fill" style="width: 0%;"></div>
+              </div>
+              <div class="day-card-footer">
+                <span id="day4ConsistencyText" class="consistency-label">در انتظار انجام</span>
+                <button type="button" class="btn-open-day" data-open-day="4">مشاهده درس</button>
               </div>
             </article>
           </div>
@@ -890,6 +894,215 @@
                 </div>
 
                 <button type="button" id="btnCompleteDay3" class="btn-primary-course">ثبت و تکمیل</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- نمای ث: صفحه درس چهارم با بخش‌های بازشوی عنوان‌محور و ویدیوی سوم -->
+        <div id="day4LessonView" class="lesson-detail-view" style="display: none;">
+          <div class="lesson-top-bar">
+            <button type="button" id="btnBackToCourseHubDay4" class="btn-back-course">← بازگشت به برنامه دوره</button>
+            <span id="day4LessonProgressChip" class="lesson-progress-chip">۰٪ تکمیل</span>
+          </div>
+
+          <div class="lesson-header-card">
+            <h2>امنیت روانی در کلاس</h2>
+            <div class="progress-track">
+              <div id="day4HeaderProgressFill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="accordion-stack">
+            <!-- آکاردئون اهداف -->
+            <article class="accordion-card">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <h4>اهداف این درس</h4>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-body">
+                <ul class="lesson-objectives-list">
+                  <li>ببینیم اضطراب هنگام بلندخوانی دقیقاً چطور فضای حافظه فعال و تمرکز دانش‌آموز را اشغال می‌کند.</li>
+                  <li>تفاوت واکنش‌هایی که باعث قفل شدن ذهن دانش‌آموز می‌شوند را با واکنش‌هایی که فضای امن یادگیری می‌سازند بشناسیم.</li>
+                  <li>دو راهکار ساده و عملی برای کاهش استرس روخوانی در کلاس عادی بررسی کنیم.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- یادآوری کوتاه از درس قبل -->
+            <article class="accordion-card" id="day4BlockRecall">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <h4>یادآوری کوتاه از درس قبل</h4>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-body">
+                <p class="block-question-text">
+                  <strong>سوال ۱:</strong> برای کمک به دانش‌آموزی که هنگام خواندن، حروف را جا می‌اندازد یا عجولانه حدس می‌زند، کدام تمرین نتیجه واقعی‌تری می‌دهد؟
+                </p>
+                <div class="options-stack" id="day4RecallQ1Options">
+                  <button type="button" class="option-btn" data-day4-q1="correct">تمرین تمرکز و نگاه کردن تا حرف آخر دقیقاً روی متن و کلمات کتاب درسی</button>
+                  <button type="button" class="option-btn" data-day4-q1="wrong">بازی‌های کامپیوتری جدا از متن کتاب و حروف</button>
+                </div>
+                <div id="day4RecallQ1Feedback" class="inline-feedback" style="display: none;"></div>
+
+                <p class="block-question-text" style="margin-top: 0.9rem;">
+                  <strong>سوال ۲:</strong> دانش‌آموز روی یک کلمه مرکب و طولانی مکث می‌کند و اول کلمه را فراموش می‌کند. کدام کار سریع‌تر بار ذهنش را سبک می‌کند؟
+                </p>
+                <div class="options-stack" id="day4RecallQ2Options">
+                  <button type="button" class="option-btn" data-day4-q2="correct">پوشاندن بخش دوم کلمه با یک کارت کوچک تا اول بخش نخست خوانده شود و بعد بخش دوم اضافه شود.</button>
+                  <button type="button" class="option-btn" data-day4-q2="wrong">خواستن اینکه کل پاراگراف را سریع‌تر و با صدای بلندتر بخواند.</button>
+                </div>
+                <div id="day4RecallQ2Feedback" class="inline-feedback" style="display: none;"></div>
+              </div>
+            </article>
+
+            <!-- ویدیوی آموزشی و پرسش‌های میانی -->
+            <article class="accordion-card" id="day4BlockVideo">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <h4>ویدیوی آموزشی و پرسش‌های میانی</h4>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-body">
+                <p class="block-intro-note">
+                  در این ویدیو می‌بینیم احساس امنیت روانی چطور مسیر یادگیری را در کلاس باز می‌کند. ویدیو در ۲ زمان <strong>۰۲:۰۵</strong> و <strong>۰۴:۴۱</strong> به‌صورت خودکار متوقف می‌شود تا پرسش میانی را پاسخ دهید.
+                </p>
+
+                <div class="interactive-video-wrapper">
+                  <video id="day4VideoPlayer" controls playsinline preload="metadata" poster="">
+                    <source src="assets/day4-psychological-safety.mp4" type="video/mp4">
+                    مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+                  </video>
+
+                  <!-- مودال سوال وسط ویدیو -->
+                  <div id="day4InVideoQuizOverlay" class="video-quiz-overlay" style="display: none;">
+                    <div class="video-quiz-modal">
+                      <div class="quiz-modal-top">
+                        <span id="day4QuizCheckpointBadge" class="quiz-time-badge">توقف ۱ • ۰۲:۰۵</span>
+                        <span class="quiz-label">پرسش حین تماشا</span>
+                      </div>
+                      <h4 id="day4QuizModalQuestion" class="quiz-modal-question"></h4>
+                      <div id="day4QuizModalOptions" class="options-stack"></div>
+                      <div id="day4QuizModalFeedback" class="inline-feedback" style="display: none;"></div>
+                      <button type="button" id="btnResumeDay4Video" class="btn-resume-video" style="display: none;">ادامه پخش ویدیو ▶</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- نقاط توقف سریع برای تست و مرور -->
+                <div class="quiz-checkpoints-bar">
+                  <span class="checkpoints-title">ایستگاه‌های پرسش وسط ویدیو:</span>
+                  <div class="checkpoint-pills">
+                    <button type="button" class="checkpoint-pill day4-checkpoint-pill" data-day4-checkpoint="0">۰۲:۰۵ • سوال ۱</button>
+                    <button type="button" class="checkpoint-pill day4-checkpoint-pill" data-day4-checkpoint="1">۰۴:۴۱ • سوال ۲</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- پشت صحنه علمی: پیوند اضطراب با توجه و حافظه فعال -->
+            <article class="accordion-card" data-day4-science="1">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <h4>پشت صحنه: اضطراب در کلاس چطور توجه و حافظه فعال را اشغال می‌کند</h4>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-body">
+                <p>
+                  در درس‌های قبل دیدیم که برای خواندن یک جمله ساده، سامانه توجه باید روی حروف قفل شود و حافظه فعال مثل یک تخته کوچک موقت، صداها و کلمات را کنار هم نگه دارد. پژوهش‌های کنترل توجه و اضطراب در یادگیری نشان می‌دهند که وقتی دانش‌آموز هنگام روخوانی می‌ترسد اشتباه کند یا مورد قضاوت قرار بگیرد، دو اتفاق هم‌زمان در ذهنش می‌افتد:
+                </p>
+                <div class="accordion-subpoint">
+                  <strong>اشغال شدن تخته کوچک ذهن توسط نگرانی:</strong>
+                  جمله‌های درونی مثل «نکند اشتباه بخوانم؟ نکند بچه‌ها بخندند؟» بخشی از همان فضای محدود حافظه فعال را پر می‌کنند. در نتیجه، حتی اگر دانش‌آموز حروف را کامل بلد باشد، جای کمتری برای نگه داشتن صداها و فهمیدن معنای جمله باقی می‌ماند.
+                </div>
+                <div class="accordion-subpoint">
+                  <strong>خستگی زودرس در خواندن:</strong>
+                  دانش‌آموز مضطرب حتی وقتی یک خط کوتاه را درست می‌خواند، برای مهار نگرانی‌اش انرژی ذهنی بسیار بیشتری مصرف می‌کند؛ به همین دلیل خیلی زودتر از بقیه خسته می‌شود و در خط‌های بعدی خطاهایش بالا می‌رود.
+                </div>
+                <p class="strategy-example-box">
+                  <strong>جمع‌بندی:</strong> ساختن فضای امن در کلاس یک لطف اضافی نیست؛ بلکه مستقیماً فضای حافظه فعال و تمرکز دانش‌آموز را برای خواندن آزاد می‌کند.
+                </p>
+              </div>
+            </article>
+
+            <!-- دو راهکار ساده در کلاس همراه با مثال -->
+            <article class="accordion-card" id="day4BlockStrategies">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <h4>دو راهکار ساده در کلاس همراه با مثال</h4>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-body">
+                <div class="strategies-visual-stack">
+                  <div class="strategy-visual-card">
+                    <img src="assets/strategy-precueing-iran.jpg" alt="خبر دادن آرام معلم پیش از نوبت خواندن دانش‌آموز" class="strategy-img">
+                    <h4>راهکار ۱: خبر دادن آرام پیش از نوبت خواندن</h4>
+                    <p>
+                      <strong>چطور انجام دهیم؟</strong> پرسیدن ناگهانی روخوانی جلوی کل کلاس، اضطراب دانش‌آموزانی را که کندتر می‌خوانند به‌شدت بالا می‌برد. پیش از رسیدن نوبتش، آرام کنارش بروید و بگویید قرار است کدام دو خط را بخواند تا فرصت داشته باشد یک بار در سکوت نگاهش کند.
+                    </p>
+                    <p class="strategy-example-box">
+                      <strong>مثال در کلاس:</strong> در زنگ فارسی، وقتی دانش‌آموز دیگری مشغول خواندن بند اول است، آرام کنار دانش‌آموز بعدی می‌ایستید و می‌گویید: «نوبت بعدی این دو خط مال توست؛ تا نوبتت برسد یک بار آرام برای خودت نگاهش کن.» همین آمادگی کوتاه، بخش بزرگی از ترس و غافلگیری را از بین می‌برد.
+                    </p>
+                  </div>
+
+                  <div class="strategy-visual-card">
+                    <img src="assets/strategy-paired-reading-iran.jpg" alt="جفت‌خوانی آرام دو دانش‌آموز کنار هم" class="strategy-img">
+                    <h4>راهکار ۲: جفت‌خوانی آرام و واکنش امن هنگام اشتباه</h4>
+                    <p>
+                      <strong>چطور انجام دهیم؟</strong> همیشه لازم نیست دانش‌آموز به تنهایی جلوی سی نفر بخواند؛ در متن‌های طولانی‌تر، خواندن دونفره کنار یک هم‌کلاسی آرام فشار نگاه جمع را کم می‌کند. همچنین هر وقت دانش‌آموزی کلمه‌ای را اشتباه خواند، به جای تذکر تند، روی بخش درستش تکیه کنید و آرام کنارش بیایید.
+                    </p>
+                    <p class="strategy-example-box">
+                      <strong>مثال در کلاس:</strong> دانش‌آموز کلمه‌ای را اشتباه می‌خواند و مکث می‌کند. به جای گفتن «دقت کن، باز اشتباه خوندی!»، آرام می‌گویید: «تا اینجاش خیلی خوب پیش رفتی؛ بیا همین یک کلمه رو دوباره با هم ببینیم.» هم‌زمان به کلاس هم یادآوری می‌کنید که اشتباه کردن هنگام تمرین کاملاً عادی است.
+                    </p>
+                  </div>
+                </div>
+
+                <button type="button" id="btnMarkDay4StrategiesDone" class="btn-secondary-done">راهکارها و مثال‌ها را دیدم ✓</button>
+              </div>
+            </article>
+
+            <!-- نظر و برنامه شما -->
+            <article class="accordion-card" id="day4BlockReflection">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                <h4>نظر و برنامه شما</h4>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-body">
+                <p class="block-intro-note">
+                  <strong>به نظر شما کدام یک از راهکارهای بالا برای کلاس شما مناسب است و قابلیت اجرایی دارد؟</strong>
+                </p>
+                <div class="checklist-stack">
+                  <label class="checklist-item">
+                    <input type="checkbox" class="day4-action-check" value="precueing">
+                    <span>خبر دادن آرام پیش از نوبت خواندن برای جلوگیری از غافلگیری</span>
+                  </label>
+                  <label class="checklist-item">
+                    <input type="checkbox" class="day4-action-check" value="paired-safe-feedback">
+                    <span>جفت‌خوانی آرام و استفاده از واکنش حمایتی هنگام اشتباه</span>
+                  </label>
+                  <label class="checklist-item">
+                    <input type="checkbox" class="day4-action-check" value="none">
+                    <span>هیچ‌کدام</span>
+                  </label>
+                </div>
+
+                <div class="teacher-note-box">
+                  <label for="teacherDay4Note" class="teacher-note-label">
+                    اگر در کلاستان دانش‌آموزی دارید که هنگام بلندخوانی مضطرب می‌شود، صدایش می‌لرزد یا از ترس اشتباه کردن از خواندن طفره می‌رود، شما مشخصاً چه کارهایی برای او انجام می‌دهید؟
+                  </label>
+                  <textarea id="teacherDay4Note" class="teacher-note-textarea" rows="3" placeholder="تجربه یا برنامه مشخص خودتان را اینجا بنویسید..."></textarea>
+                </div>
+
+                <button type="button" id="btnCompleteDay4" class="btn-primary-course">ثبت و تکمیل</button>
               </div>
             </article>
           </div>
