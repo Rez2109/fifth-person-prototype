@@ -1549,6 +1549,44 @@ body {
   background: #c74c62;
 }
 
+.chatbot-iframe-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-cream);
+  overflow: hidden;
+}
+
+.chatbot-iframe-wrapper iframe {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: var(--color-cream);
+}
+
+.chatbot-fallback-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.chatbot-fallback-link {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.chatbot-fallback-link:hover {
+  text-decoration: underline;
+}
+
 /* ==========================================================================
    تب پروفایل معلم (پالت پنجمین نفر)
    ========================================================================== */

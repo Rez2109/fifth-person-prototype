@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="teacher-dashboard.css?v=7">
+  <link rel="stylesheet" href="teacher-dashboard.css?v=8">
 </head>
 <body>
 
@@ -1058,7 +1058,7 @@
     </svg>
   </button>
 
-  <!-- پنل چت‌بات تمام‌صفحه (مطابق الگوی ارسالی) -->
+  <!-- پنل چت‌بات تمام‌صفحه (متصل به چت‌بات اصلی پنجمین نفر) -->
   <div id="chatbotOverlay" class="chatbot-overlay" aria-hidden="true">
     <div class="chatbot-header">
       <div class="chatbot-header-info">
@@ -1069,31 +1069,24 @@
         </div>
       </div>
       <div class="chatbot-header-actions">
+        <a href="http://45.11.186.217:8080/" target="_blank" rel="noopener noreferrer" class="chatbot-icon-btn" title="باز کردن در تب جدید" aria-label="باز کردن در تب جدید">↗</a>
         <button type="button" id="chatbotCloseBtn" class="chatbot-icon-btn" title="بستن" aria-label="بستن">✕</button>
       </div>
     </div>
 
-    <div id="chatbotMessages" class="chatbot-messages">
-      <div class="chat-msg bot">
-        <p class="chat-bot-greeting">من دستیار معلم پنجمین نفر هستم. چه کمکی می‌توانم کنم؟</p>
-        <div class="chatbot-quick-replies">
-          <button type="button" class="quick-reply-btn" data-msg="طرح درس امروز را پیشنهاد بده">طرح درس امروز را پیشنهاد بده</button>
-          <button type="button" class="quick-reply-btn" data-msg="چند سوال کلاسی طراحی کن">چند سوال کلاسی طراحی کن</button>
-          <button type="button" class="quick-reply-btn" data-msg="ایده بازی آموزشی برای کلاس">ایده بازی آموزشی برای کلاس</button>
-          <button type="button" class="quick-reply-btn" data-msg="سوال من در لیست نبود">سوال من در لیست نبود!</button>
-        </div>
+    <div class="chatbot-iframe-wrapper">
+      <iframe
+        id="chatbotIframe"
+        src="http://45.11.186.217:8080/"
+        title="چت‌بات دستیار معلم پنجمین نفر"
+        loading="lazy"
+        allow="clipboard-write; microphone">
+      </iframe>
+      <div class="chatbot-fallback-bar">
+        <span>اگر صفحه چت‌بات نمایش داده نشد:</span>
+        <a href="http://45.11.186.217:8080/" target="_blank" rel="noopener noreferrer" class="chatbot-fallback-link">باز کردن چت‌بات در صفحه جدید ↗</a>
       </div>
     </div>
-
-    <form id="chatbotForm" class="chatbot-input-bar">
-      <input type="text" id="chatbotInput" class="chatbot-input" placeholder="پیام خود را بنویسید..." autocomplete="off">
-      <button type="submit" class="chatbot-send-btn" title="ارسال">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="22" y1="2" x2="11" y2="13"></line>
-          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-        </svg>
-      </button>
-    </form>
   </div>
 
   <!-- پیام نوتیفیکیشن تست -->
