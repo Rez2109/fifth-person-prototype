@@ -1588,6 +1588,336 @@ body {
 }
 
 /* ==========================================================================
+   تب دانش‌آموزان (ایجادشده از چت‌بات + تفکیک نمای معلم و والدین)
+   ========================================================================== */
+.students-header-card {
+  background: linear-gradient(135deg, var(--color-navy) 0%, #3E3F96 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-default);
+  padding: 1.1rem;
+  margin-bottom: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  box-shadow: var(--shadow-md);
+}
+
+.students-header-card h2 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin: 0 0 0.25rem;
+  color: #FFFFFF;
+}
+
+.students-header-card p {
+  font-size: 0.78rem;
+  color: rgba(255, 245, 239, 0.88);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.students-count-chip {
+  align-self: flex-start;
+  background: rgba(255, 245, 239, 0.16);
+  color: var(--color-lemon);
+  border: 1px solid rgba(255, 245, 239, 0.25);
+  border-radius: var(--radius-full);
+  padding: 0.2rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.students-toolbar {
+  display: flex;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.students-search-input {
+  flex: 1;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.8rem;
+  color: var(--color-charcoal);
+  outline: none;
+}
+
+.students-search-input:focus {
+  border-color: var(--color-navy);
+}
+
+.students-add-btn {
+  border: none;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.students-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.student-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-default);
+  padding: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.student-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-primary);
+}
+
+.student-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.student-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--color-charcoal);
+  flex-shrink: 0;
+}
+
+.st-lilac { background: var(--color-lilac); }
+.st-sage { background: var(--color-sage); }
+.st-lemon { background: var(--color-lemon); }
+
+.student-meta {
+  flex: 1;
+}
+
+.student-meta h3 {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--color-charcoal);
+  margin: 0;
+}
+
+.student-meta p {
+  font-size: 0.73rem;
+  color: var(--color-text-muted);
+  margin: 0.1rem 0 0;
+}
+
+.parent-status-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.status-connected {
+  background: var(--color-sage);
+  color: var(--color-charcoal);
+}
+
+.status-pending {
+  background: var(--color-lemon);
+  color: var(--color-charcoal);
+}
+
+.student-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.student-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.22rem 0.65rem;
+  border-radius: 8px;
+  background: var(--color-teacher-light);
+  color: var(--color-navy);
+}
+
+.student-tag.tag-soft {
+  background: var(--color-cream);
+  color: var(--color-charcoal);
+  border: 1px solid var(--color-border);
+}
+
+.student-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  border-top: 1px dashed var(--color-border);
+  padding-top: 0.55rem;
+}
+
+.student-view-link {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.student-back-btn {
+  border: none;
+  background: none;
+  color: var(--color-navy);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 0.75rem;
+  padding: 0;
+}
+
+.student-detail-hero {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-default);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.8rem;
+}
+
+.student-detail-hero h2 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  margin: 0;
+}
+
+.student-detail-hero p {
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+  margin: 0.1rem 0 0;
+}
+
+.student-detail-hero > div:nth-child(2) {
+  flex: 1;
+}
+
+.student-view-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  background: #EFE7E1;
+  padding: 0.28rem;
+  border-radius: 13px;
+  margin-bottom: 0.85rem;
+}
+
+.student-view-tab {
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.55rem 0.4rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.student-view-tab.active {
+  background: var(--color-navy);
+  color: #FFFFFF;
+}
+
+.student-role-panel {
+  display: none;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.student-role-panel.active {
+  display: flex;
+}
+
+.parent-preview-note {
+  background: var(--color-sage);
+  color: var(--color-charcoal);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+}
+
+.detail-info-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-default);
+  padding: 0.9rem;
+}
+
+.detail-info-card h3 {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  margin: 0 0 0.4rem;
+}
+
+.detail-info-card p {
+  font-size: 0.8rem;
+  color: var(--color-text-body);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.worksheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.worksheet-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-charcoal);
+}
+
+.worksheet-status-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: var(--color-sage);
+  color: var(--color-charcoal);
+  white-space: nowrap;
+}
+
+.worksheet-status-pill.is-draft {
+  background: var(--color-lilac);
+}
+
+/* ==========================================================================
    تب پروفایل معلم (پالت پنجمین نفر)
    ========================================================================== */
 .profile-hero-card {

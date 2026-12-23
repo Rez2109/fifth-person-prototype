@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="teacher-dashboard.css?v=8">
+  <link rel="stylesheet" href="teacher-dashboard.css?v=9">
 </head>
 <body>
 
@@ -897,13 +897,129 @@
 
       </section>
 
-      <!-- ۲. تب لیست دانش‌آموزان -->
+      <!-- ۲. تب لیست دانش‌آموزان (ایجادشده از طریق چت‌بات) -->
       <section id="tabView-students" class="tab-content-panel">
-        <div class="tab-preview-box">
-          <div class="preview-icon">👥</div>
-          <h2>لیست دانش‌آموزان</h2>
-          <p>حضور و غیاب کلاسی و پرونده تحصیلی دانش‌آموزان</p>
-          <button type="button" class="btn-back-to-feed">بازگشت به اطلاعیه‌ها</button>
+        <!-- نمای لیست -->
+        <div id="studentsListView">
+          <div class="students-header-card">
+            <div>
+              <h2>دانش‌آموزان تحت همراهی</h2>
+              <p>این لیست فقط شامل دانش‌آموزانی است که از طریق دستیار هوشمند برای پیگیری و همراهی با والدین انتخاب شده‌اند.</p>
+            </div>
+            <span class="students-count-chip">۳ پرونده فعال</span>
+          </div>
+
+          <div class="students-toolbar">
+            <input type="text" id="studentSearchInput" class="students-search-input" placeholder="جستجو در نام یا نیاز یادگیری...">
+            <button type="button" id="openChatbotFromStudentsBtn" class="students-add-btn">+ افزودن با دستیار</button>
+          </div>
+
+          <div id="studentsCardsList" class="students-cards-list">
+            <article class="student-card" data-student-id="s1">
+              <div class="student-card-top">
+                <div class="student-avatar st-lilac">آ</div>
+                <div class="student-meta">
+                  <h3>آرش محمدی</h3>
+                  <p>پایه سوم • ثبت‌شده از چت‌بات</p>
+                </div>
+                <span class="parent-status-badge status-connected">والدین متصل</span>
+              </div>
+              <div class="student-tags-row">
+                <span class="student-tag">تمرکز در خواندن</span>
+                <span class="student-tag tag-soft">۲ کاربرگ ارسالی</span>
+              </div>
+              <div class="student-card-footer">
+                <span>آخرین به‌روزرسانی: امروز</span>
+                <span class="student-view-link">مشاهده پرونده ‹</span>
+              </div>
+            </article>
+
+            <article class="student-card" data-student-id="s2">
+              <div class="student-card-top">
+                <div class="student-avatar st-sage">س</div>
+                <div class="student-meta">
+                  <h3>سارا کریمی</h3>
+                  <p>پایه چهارم • ثبت‌شده از چت‌بات</p>
+                </div>
+                <span class="parent-status-badge status-pending">در انتظار دعوت</span>
+              </div>
+              <div class="student-tags-row">
+                <span class="student-tag">حل مسئله ریاضی</span>
+                <span class="student-tag tag-soft">۱ کاربرگ آماده</span>
+              </div>
+              <div class="student-card-footer">
+                <span>آخرین به‌روزرسانی: دیروز</span>
+                <span class="student-view-link">مشاهده پرونده ‹</span>
+              </div>
+            </article>
+
+            <article class="student-card" data-student-id="s3">
+              <div class="student-card-top">
+                <div class="student-avatar st-lemon">م</div>
+                <div class="student-meta">
+                  <h3>ماهان رضایی</h3>
+                  <p>پایه دوم • ثبت‌شده از چت‌بات</p>
+                </div>
+                <span class="parent-status-badge status-connected">والدین متصل</span>
+              </div>
+              <div class="student-tags-row">
+                <span class="student-tag">مهارت نوشتاری</span>
+                <span class="student-tag tag-soft">۳ کاربرگ ارسالی</span>
+              </div>
+              <div class="student-card-footer">
+                <span>آخرین به‌روزرسانی: ۲ روز پیش</span>
+                <span class="student-view-link">مشاهده پرونده ‹</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- نمای جزئیات یک دانش‌آموز (تفکیک نمای معلم و والدین) -->
+        <div id="studentDetailView" class="student-detail-view" style="display:none;">
+          <button type="button" id="backToStudentsBtn" class="student-back-btn">→ بازگشت به لیست دانش‌آموزان</button>
+
+          <div class="student-detail-hero">
+            <div id="detailAvatar" class="student-avatar st-lilac">آ</div>
+            <div>
+              <h2 id="detailName">آرش محمدی</h2>
+              <p id="detailGrade">پایه سوم • ثبت‌شده از طریق چت‌بات</p>
+            </div>
+            <span id="detailParentStatus" class="parent-status-badge status-connected">والدین متصل</span>
+          </div>
+
+          <div class="student-view-tabs">
+            <button type="button" class="student-view-tab active" data-view="teacher">نمای معلم (خصوصی)</button>
+            <button type="button" class="student-view-tab" data-view="parent">نمای والدین</button>
+          </div>
+
+          <!-- پنل نمای معلم -->
+          <div id="studentTeacherPanel" class="student-role-panel active">
+            <div class="detail-info-card">
+              <h3>نیاز یادگیری مشاهده‌شده (از چت‌بات)</h3>
+              <p id="detailFocus">تمرکز در خواندن متن‌های طولانی و درک مطلب.</p>
+            </div>
+            <div class="detail-info-card">
+              <h3>یادداشت خصوصی معلم</h3>
+              <p id="detailPrivateNote">در خواندن گروهی مشارکت خوبی دارد؛ فقط در متن‌های بالای یک پاراگراف سریع خسته می‌شود.</p>
+            </div>
+            <div class="detail-info-card">
+              <h3>کاربرگ‌های پیشنهادی دستیار</h3>
+              <div id="detailWorksheets" class="worksheet-list"></div>
+            </div>
+          </div>
+
+          <!-- پنل نمای والدین -->
+          <div id="studentParentPanel" class="student-role-panel">
+            <div class="parent-preview-note">این دقیقاً بخشی است که والدین دانش‌آموز مشاهده می‌کنند.</div>
+            <div class="detail-info-card">
+              <h3>پیام همراهی معلم</h3>
+              <p id="detailParentSummary">آرش در کلاس بسیار باانگیزه است. تمرین‌های کوتاه روزانه در منزل کمک زیادی به تقویت خواندن او می‌کند.</p>
+            </div>
+            <div class="detail-info-card">
+              <h3>تمرین‌ها و کاربرگ‌های منزل</h3>
+              <div id="detailParentWorksheets" class="worksheet-list"></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1092,7 +1208,7 @@
   <!-- پیام نوتیفیکیشن تست -->
   <div id="toastNotice" class="toast-notice"></div>
 
-  <script src="teacher-dashboard.js?v=2"></script>
+  <script src="teacher-dashboard.js?v=9"></script>
   <script src="courses-reading.js?v=2"></script>
 </body>
 </html>

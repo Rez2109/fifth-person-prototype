@@ -271,4 +271,142 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   }
+
+  // ------------------------------------------------------------------------
+  // ۷. تب دانش‌آموزان (ایجادشده از چت‌بات + تفکیک نمای معلم و والدین)
+  // ------------------------------------------------------------------------
+  const studentsData = {
+    s1: {
+      name: 'آرش محمدی',
+      avatar: 'آ',
+      avatarClass: 'st-lilac',
+      grade: 'پایه سوم • ثبت‌شده از طریق چت‌بات',
+      parentStatus: 'والدین متصل',
+      parentStatusClass: 'status-connected',
+      focus: 'تمرکز در خواندن متن‌های طولانی و درک مطلب.',
+      privateNote: 'در خواندن گروهی مشارکت خوبی دارد؛ فقط در متن‌های بالای یک پاراگراف سریع خسته می‌شود.',
+      parentSummary: 'آرش در کلاس بسیار باانگیزه است. تمرین‌های کوتاه روزانه در منزل کمک زیادی به تقویت خواندن او می‌کند.',
+      worksheets: [
+        { title: 'کاربرگ بخش‌بندی جملات کوتاه', shared: true },
+        { title: 'تمرین خط‌کشی زیر کلمات کلیدی', shared: true },
+        { title: 'چک‌لیست مشاهده معلم (خصوصی)', shared: false }
+      ]
+    },
+    s2: {
+      name: 'سارا کریمی',
+      avatar: 'س',
+      avatarClass: 'st-sage',
+      grade: 'پایه چهارم • ثبت‌شده از طریق چت‌بات',
+      parentStatus: 'در انتظار دعوت',
+      parentStatusClass: 'status-pending',
+      focus: 'تبدیل صورت مسئله ریاضی به مراحل ساده حل.',
+      privateNote: 'محاسبات ذهنی خوبی دارد؛ نیاز به تمرین بیشتر در درک کلمات کلیدی مسائل کلامی دارد.',
+      parentSummary: 'سارا در محاسبات دقت خوبی دارد. با تمرین‌های تصویری، حل مسائل کلامی برایش بسیار ساده‌تر می‌شود.',
+      worksheets: [
+        { title: 'کاربرگ تصویری حل مسئله دو مرحله‌ای', shared: false }
+      ]
+    },
+    s3: {
+      name: 'ماهان رضایی',
+      avatar: 'م',
+      avatarClass: 'st-lemon',
+      grade: 'پایه دوم • ثبت‌شده از طریق چت‌بات',
+      parentStatus: 'والدین متصل',
+      parentStatusClass: 'status-connected',
+      focus: 'هماهنگی دست و چشم و فاصله‌گذاری بین کلمات در نوشتن.',
+      privateNote: 'از بازی‌های حرکتی کوچک قبل از املا استقبال می‌کند و خط خواناتری می‌نویسد.',
+      parentSummary: 'ماهان با تشویق‌های کوتاه و تمرین‌های دست‌ورزی خانگی پیشرفت بسیار خوبی در نوشتن داشته است.',
+      worksheets: [
+        { title: 'تمرین فاصله‌گذاری با استیکر انگشتی', shared: true },
+        { title: 'کاربرگ رونویسی کوتاه تصویری', shared: true },
+        { title: 'فعالیت دست‌ورزی سرگرم‌کننده', shared: true }
+      ]
+    }
+  };
+
+  const studentsListView = document.getElementById('studentsListView');
+  const studentDetailView = document.getElementById('studentDetailView');
+  const backToStudentsBtn = document.getElementById('backToStudentsBtn');
+  const openChatbotFromStudentsBtn = document.getElementById('openChatbotFromStudentsBtn');
+  const studentSearchInput = document.getElementById('studentSearchInput');
+
+  function renderStudentDetail(id) {
+    const s = studentsData[id];
+    if (!s || !studentsListView || !studentDetailView) return;
+
+    document.getElementById('detailAvatar').textContent = s.avatar;
+    document.getElementById('detailAvatar').className = `student-avatar ${s.avatarClass}`;
+    document.getElementById('detailName').textContent = s.name;
+    document.getElementById('detailGrade').textContent = s.grade;
+
+    const statusEl = document.getElementById('detailParentStatus');
+    statusEl.textContent = s.parentStatus;
+    statusEl.className = `parent-status-badge ${s.parentStatusClass}`;
+
+    document.getElementById('detailFocus').textContent = s.focus;
+    document.getElementById('detailPrivateNote').textContent = s.privateNote;
+    document.getElementById('detailParentSummary').textContent = s.parentSummary;
+
+    const teacherList = document.getElementById('detailWorksheets');
+    const parentList = document.getElementById('detailParentWorksheets');
+
+    teacherList.innerHTML = s.worksheets.map(w => `
+      <div class="worksheet-item">
+        <span>${w.title}</span>
+        <span class="worksheet-status-pill ${w.shared ? '' : 'is-draft'}">${w.shared ? 'ارسال‌شده برای والدین' : 'پیش‌نویس معلم'}</span>
+      </div>
+    `).join('');
+
+    const sharedItems = s.worksheets.filter(w => w.shared);
+    parentList.innerHTML = sharedItems.length
+      ? sharedItems.map(w => `
+          <div class="worksheet-item">
+            <span>${w.title}</span>
+            <span class="worksheet-status-pill">قابل مشاهده</span>
+          </div>
+        `).join('')
+      : '<p style="font-size:0.78rem;color:#66666E;">هنوز کاربرگی برای والدین ارسال نشده است.</p>';
+
+    studentsListView.style.display = 'none';
+    studentDetailView.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.student-card').forEach(card => {
+    card.addEventListener('click', () => {
+      renderStudentDetail(card.getAttribute('data-student-id'));
+    });
+  });
+
+  if (backToStudentsBtn && studentsListView && studentDetailView) {
+    backToStudentsBtn.addEventListener('click', () => {
+      studentDetailView.style.display = 'none';
+      studentsListView.style.display = 'block';
+    });
+  }
+
+  if (openChatbotFromStudentsBtn && chatbotFab) {
+    openChatbotFromStudentsBtn.addEventListener('click', () => {
+      chatbotFab.click();
+    });
+  }
+
+  if (studentSearchInput) {
+    studentSearchInput.addEventListener('input', () => {
+      const q = studentSearchInput.value.trim();
+      document.querySelectorAll('.student-card').forEach(card => {
+        card.style.display = card.textContent.includes(q) ? 'flex' : 'none';
+      });
+    });
+  }
+
+  document.querySelectorAll('.student-view-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.student-view-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const view = tab.getAttribute('data-view');
+      document.getElementById('studentTeacherPanel').classList.toggle('active', view === 'teacher');
+      document.getElementById('studentParentPanel').classList.toggle('active', view === 'parent');
+    });
+  });
 });
