@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ورود معلم | پنجمین نفر</title>
+  <style>
+    @font-face {
+      font-family: 'Pelak';
+      src: url('assets/fonts/Pelak-Regular.otf') format('opentype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --color-primary: #DC6075;
+      --color-primary-dark: #c74c62;
+      --color-navy: #2D2E72;
+      --color-cream: #FFF5EF;
+      --color-charcoal: #262628;
+      --color-sage: #C8D5C0;
+      --color-lilac: #C6C1E0;
+      --color-lemon: #D6DB81;
+      --color-surface: #FFFFFF;
+      --color-border: #ECE3DC;
+      --color-text-muted: #66666E;
+      --font-fa: 'Pelak', 'Vazirmatn', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-fa);
+      background-color: #E2E8F0;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--color-charcoal);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    button, input {
+      font-family: var(--font-fa);
+    }
+
+    .mobile-login-frame {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: var(--color-cream);
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 1.25rem 2rem;
+      box-shadow: 0 25px 60px -15px rgba(38, 38, 40, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .deco-blob {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .deco-blob-1 {
+      width: 150px;
+      height: 150px;
+      background: var(--color-lilac);
+      top: -55px;
+      left: -45px;
+    }
+    .deco-blob-2 {
+      width: 120px;
+      height: 120px;
+      background: var(--color-sage);
+      bottom: -40px;
+      right: -35px;
+    }
+
+    .login-brand {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin: 1.6rem 0 1.4rem;
+    }
+
+    .login-brand img {
+      height: 58px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 0.75rem;
+    }
+
+    .login-brand h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--color-navy);
+      margin-bottom: 0.25rem;
+    }
+
+    .login-brand p {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+    }
+
+    .login-card {
+      position: relative;
+      z-index: 1;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      padding: 1.25rem;
+      box-shadow: 0 12px 30px -12px rgba(45, 46, 114, 0.14);
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem;
+      background: var(--color-cream);
+      padding: 0.3rem;
+      border-radius: 14px;
+      margin-bottom: 1.25rem;
+    }
+
+    .mode-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--color-text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.6rem 0.4rem;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-tab-btn.active {
+      background: var(--color-navy);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(45, 46, 114, 0.24);
+    }
+
+    .form-panel {
+      display: none;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .form-panel.active {
+      display: flex;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-charcoal);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-input {
+      width: 100%;
+      border: 1.5px solid var(--color-border);
+      background: var(--color-cream);
+      border-radius: 12px;
+      padding: 0.72rem 0.9rem;
+      font-size: 0.9rem;
+      color: var(--color-charcoal);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--color-navy);
+      background: #FFFFFF;
+    }
+
+    .text-input.ltr {
+      direction: ltr;
+      text-align: left;
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      left: 10px;
+      border: none;
+      background: none;
+      color: var(--color-text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.2rem 0.35rem;
+    }
+
+    .otp-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      direction: ltr;
+    }
+
+    .otp-box {
+      width: 100%;
+      height: 52px;
+      border: 1.5px solid var(--color-border);
+      background: var(--color-cream);
+      border-radius: 12px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--color-navy);
+      outline: none;
+    }
+
+    .otp-box:focus {
+      border-color: var(--color-primary);
+      background: #FFFFFF;
+    }
+
+    .otp-step-2 {
+      display: none;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .otp-step-2.show {
+      display: flex;
+    }
+
+    .helper-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--color-text-muted);
+    }
+
+    .link-btn {
+      border: none;
+      background: none;
+      color: var(--color-primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      background: var(--color-primary);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 0.82rem 1rem;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px -6px rgba(220, 96, 117, 0.55);
+      transition: background 0.2s ease, transform 0.12s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--color-primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn.secondary {
+      background: var(--color-navy);
+      box-shadow: 0 8px 18px -6px rgba(45, 46, 114, 0.45);
+    }
+
+    .feedback-msg {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      background: #FCEBEF;
+      color: var(--color-primary-dark);
+      border: 1px solid rgba(220, 96, 117, 0.28);
+    }
+
+    .feedback-msg.success {
+      background: #E9F0E5;
+      color: #396240;
+      border-color: rgba(78, 122, 86, 0.28);
+    }
+
+    .feedback-msg.show {
+      display: block;
+    }
+
+    .login-footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-top: 1.25rem;
+      font-size: 0.76rem;
+      color: var(--color-text-muted);
+    }
+
+    .login-footer a {
+      color: var(--color-navy);
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="mobile-login-frame">
+    <div class="deco-blob deco-blob-1"></div>
+    <div class="deco-blob deco-blob-2"></div>
+
+    <div class="login-brand">
+      <img src="assets/fifth-person-logo.png?v=4" alt="لوگوی پنجمین نفر">
+      <h1>ورود به میز کار معلم</h1>
+      <p>با شماره موبایل و رمز عبور یا کد پیامکی وارد شوید</p>
+    </div>
+
+    <section class="login-card">
+      <div class="mode-tabs" role="tablist">
+        <button type="button" class="mode-tab-btn active" data-mode="password">رمز عبور</button>
+        <button type="button" class="mode-tab-btn" data-mode="otp">کد تأیید پیامکی</button>
+      </div>
+
+      <div id="feedbackMsg" class="feedback-msg"></div>
+
+      <!-- روش ۱: ورود با شماره موبایل و رمز عبور -->
+      <form id="passwordForm" class="form-panel active" novalidate>
+        <div class="field-group">
+          <label for="passPhone">شماره موبایل</label>
+          <input id="passPhone" type="tel" class="text-input ltr" placeholder="09123456789" maxlength="11" inputmode="numeric">
+        </div>
+
+        <div class="field-group">
+          <label for="passInput">رمز عبور</label>
+          <div class="input-wrap">
+            <input id="passInput" type="password" class="text-input ltr" placeholder="••••••••">
+            <button type="button" id="togglePassBtn" class="toggle-pass-btn">نمایش</button>
+          </div>
+        </div>
+
+        <div class="helper-row">
+          <span>نسخه نمایشی پروتوتایپ</span>
+          <button type="button" id="forgotPassBtn" class="link-btn">فراموشی رمز عبور؟</button>
+        </div>
+
+        <button type="submit" class="submit-btn">ورود به داشبورد</button>
+      </form>
+
+      <!-- روش ۲: ورود با کد تأیید پیامکی (OTP) -->
+      <form id="otpForm" class="form-panel" novalidate>
+        <div class="field-group">
+          <label for="otpPhone">شماره موبایل</label>
+          <input id="otpPhone" type="tel" class="text-input ltr" placeholder="09123456789" maxlength="11" inputmode="numeric">
+        </div>
+
+        <button type="button" id="sendOtpBtn" class="submit-btn secondary">ارسال کد تأیید</button>
+
+        <div id="otpStep2" class="otp-step-2">
+          <div class="field-group">
+            <label>کد ۴ رقمی پیامک‌شده</label>
+            <div class="otp-row">
+              <input type="text" class="otp-box" maxlength="1" inputmode="numeric" aria-label="رقم اول">
+              <input type="text" class="otp-box" maxlength="1" inputmode="numeric" aria-label="رقم دوم">
+              <input type="text" class="otp-box" maxlength="1" inputmode="numeric" aria-label="رقم سوم">
+              <input type="text" class="otp-box" maxlength="1" inputmode="numeric" aria-label="رقم چهارم">
+            </div>
+          </div>
+
+          <div class="helper-row">
+            <span id="otpTimer">ارسال مجدد تا ۰۱:۰۰</span>
+            <button type="button" id="resendOtpBtn" class="link-btn" style="display:none;">ارسال مجدد کد</button>
+          </div>
+
+          <button type="submit" class="submit-btn">تأیید و ورود</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="login-footer">
+      <a href="teacher-dashboard.html">ورود مستقیم به پیش‌نمایش داشبورد</a>
+    </div>
+  </main>
+
+  <script>
+    const tabBtns = document.querySelectorAll('.mode-tab-btn');
+    const passwordForm = document.getElementById('passwordForm');
+    const otpForm = document.getElementById('otpForm');
+    const feedbackMsg = document.getElementById('feedbackMsg');
+
+    function showFeedback(text, isSuccess = false) {
+      feedbackMsg.textContent = text;
+      feedbackMsg.className = 'feedback-msg show' + (isSuccess ? ' success' : '');
+    }
+
+    function clearFeedback() {
+      feedbackMsg.className = 'feedback-msg';
+      feedbackMsg.textContent = '';
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        clearFeedback();
+        const mode = btn.getAttribute('data-mode');
+        passwordForm.classList.toggle('active', mode === 'password');
+        otpForm.classList.toggle('active', mode === 'otp');
+      });
+    });
+
+    // نمایش / مخفی‌سازی رمز عبور
+    const passInput = document.getElementById('passInput');
+    const togglePassBtn = document.getElementById('togglePassBtn');
+    togglePassBtn.addEventListener('click', () => {
+      const isHidden = passInput.type === 'password';
+      passInput.type = isHidden ? 'text' : 'password';
+      togglePassBtn.textContent = isHidden ? 'مخفی' : 'نمایش';
+    });
+
+    document.getElementById('forgotPassBtn').addEventListener('click', () => {
+      showFeedback('در نسخه نهایی، لینک بازیابی رمز عبور به شماره موبایل شما ارسال می‌شود.', true);
+    });
+
+    // ارسال فرم رمز عبور
+    passwordForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const phone = document.getElementById('passPhone').value.trim();
+      const pass = passInput.value.trim();
+      if (!/^09\d{9}$/.test(phone)) {
+        showFeedback('لطفاً شماره موبایل معتبر ۱۱ رقمی (با 09) وارد کنید.');
+        return;
+      }
+      if (pass.length < 4) {
+        showFeedback('رمز عبور باید حداقل ۴ کاراکتر باشد.');
+        return;
+      }
+      showFeedback('ورود موفق! در حال انتقال به داشبورد...', true);
+      setTimeout(() => {
+        window.location.href = 'teacher-dashboard.html';
+      }, 600);
+    });
+
+    // منطق OTP
+    const sendOtpBtn = document.getElementById('sendOtpBtn');
+    const resendOtpBtn = document.getElementById('resendOtpBtn');
+    const otpStep2 = document.getElementById('otpStep2');
+    const otpTimer = document.getElementById('otpTimer');
+    const otpBoxes = document.querySelectorAll('.otp-box');
+    let timerInterval = null;
+
+    function startOtpTimer() {
+      let remaining = 60;
+      resendOtpBtn.style.display = 'none';
+      otpTimer.style.display = 'inline';
+      if (timerInterval) clearInterval(timerInterval);
+
+      const updateText = () => {
+        const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
+        const secs = String(remaining % 60).padStart(2, '0');
+        otpTimer.textContent = `ارسال مجدد تا ${mins}:${secs}`;
+      };
+      updateText();
+
+      timerInterval = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          otpTimer.style.display = 'none';
+          resendOtpBtn.style.display = 'inline';
+        } else {
+          updateText();
+        }
+      }, 1000);
+    }
+
+    function triggerSendOtp() {
+      const phone = document.getElementById('otpPhone').value.trim();
+      if (!/^09\d{9}$/.test(phone)) {
+        showFeedback('لطفاً شماره موبایل معتبر ۱۱ رقمی (با 09) وارد کنید.');
+        return;
+      }
+      otpStep2.classList.add('show');
+      sendOtpBtn.textContent = 'تغییر شماره یا ارسال مجدد';
+      showFeedback('کد تأیید ۴ رقمی ارسال شد (در پروتوتایپ هر ۴ رقمی قابل قبول است).', true);
+      startOtpTimer();
+      otpBoxes[0].focus();
+    }
+
+    sendOtpBtn.addEventListener('click', triggerSendOtp);
+    resendOtpBtn.addEventListener('click', triggerSendOtp);
+
+    otpBoxes.forEach((box, idx) => {
+      box.addEventListener('input', () => {
+        box.value = box.value.replace(/\D/g, '');
+        if (box.value && idx < otpBoxes.length - 1) {
+          otpBoxes[idx + 1].focus();
+        }
+      });
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !box.value && idx > 0) {
+          otpBoxes[idx - 1].focus();
+        }
+      });
+    });
+
+    otpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = Array.from(otpBoxes).map(b => b.value).join('');
+      if (code.length < 4) {
+        showFeedback('لطفاً کد ۴ رقمی را کامل وارد کنید.');
+        return;
+      }
+      showFeedback('کد تأیید شد! در حال انتقال به داشبورد...', true);
+      setTimeout(() => {
+        window.location.href = 'teacher-dashboard.html';
+      }, 600);
+    });
+  </script>
+</body>
+</html>
