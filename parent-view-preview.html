@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>نمای همراهی والدین | پنجمین نفر</title>
+  <style>
+    @font-face {
+      font-family: 'Pelak';
+      src: url('assets/fonts/Pelak-Regular.otf') format('opentype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --color-primary: #DC6075;
+      --color-navy: #2D2E72;
+      --color-cream: #FFF5EF;
+      --color-charcoal: #262628;
+      --color-sage: #C8D5C0;
+      --color-lilac: #C6C1E0;
+      --color-surface: #FFFFFF;
+      --color-border: #ECE3DC;
+      --color-text-muted: #66666E;
+      --font-fa: 'Pelak', 'Vazirmatn', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-fa);
+      background-color: #E2E8F0;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--color-charcoal);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .parent-frame {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: var(--color-cream);
+      padding: 1.75rem 1.15rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: 0 25px 60px -15px rgba(38, 38, 40, 0.2);
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .brand-header img {
+      height: 50px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 0.45rem;
+    }
+
+    .brand-header p {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
+    .preview-banner {
+      background: var(--color-lilac);
+      color: var(--color-charcoal);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.5rem 0.8rem;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 18px;
+      padding: 1.15rem;
+      box-shadow: 0 4px 16px -6px rgba(45, 46, 114, 0.08);
+    }
+
+    .student-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--color-sage);
+      color: var(--color-charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .student-row h1 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--color-navy);
+      margin-bottom: 0.15rem;
+    }
+
+    .student-row span {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--color-navy);
+      margin-bottom: 0.55rem;
+    }
+
+    .card-title .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--color-primary);
+    }
+
+    .summary-text {
+      font-size: 0.84rem;
+      line-height: 1.8;
+      color: #3A3A3E;
+    }
+
+    .worksheet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .worksheet-item {
+      background: var(--color-cream);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 0.78rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--color-charcoal);
+    }
+
+    .ws-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--color-sage);
+      color: var(--color-charcoal);
+      white-space: nowrap;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--color-text-muted);
+      margin-top: 0.35rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="parent-frame">
+    <div class="brand-header">
+      <img src="assets/fifth-person-logo.png?v=4" alt="لوگوی پنجمین نفر">
+      <p>نمای همراهی والدین • فقط موارد تأییدشده توسط معلم</p>
+    </div>
+
+    <div class="preview-banner">پیش‌نمایش صفحه عمومی والدین (بدون نیاز به ورود)</div>
+
+    <section class="card">
+      <div class="student-row">
+        <div class="avatar">آ</div>
+        <div>
+          <h1>آرش محمدی</h1>
+          <span>پایه سوم دبستان</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title"><span class="dot"></span>پیام همراهی معلم</h2>
+      <p class="summary-text">
+        آرش در کلاس بسیار باانگیزه و خوش‌برخورد است. انجام تمرین‌های کوتاه و شاد روزانه در منزل کمک زیادی به تقویت تمرکز او در خواندن متن‌های فارسی می‌کند.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title"><span class="dot"></span>تمرین‌ها و کاربرگ‌های منزل</h2>
+      <div class="worksheet-list">
+        <div class="worksheet-item">
+          <span>کاربرگ بخش‌بندی جملات کوتاه</span>
+          <span class="ws-badge">ارسال‌شده</span>
+        </div>
+        <div class="worksheet-item">
+          <span>تمرین خط‌کشی زیر کلمات کلیدی</span>
+          <span class="ws-badge">ارسال‌شده</span>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">یادداشت‌های خصوصی معلم و کاربرگ‌های پیش‌نویس در این صفحه نمایش داده نمی‌شوند.</p>
+  </main>
+</body>
+</html>
